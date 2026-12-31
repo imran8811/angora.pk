@@ -2,8 +2,8 @@ import "server-only";
 
 import { createHash } from "node:crypto";
 
-// The Angora API (locally: http://127.0.0.1:8090 in .env.local).
-const API_URL = (process.env.API_URL ?? "https://api.angora.pk").replace(/\/+$/, "");
+// The Angora API (locally: http://127.0.0.1:8090 in .env.local). The default is the same as in next.config.ts.
+const API_URL = (process.env.API_URL || "https://api.angora.pk").replace(/\/+$/, "");
 const CLIENT_KEY = secret(process.env.API_CLIENT_KEY);
 
 /**
@@ -101,7 +101,7 @@ async function send(path: string, { method = "GET", body, query, token, clientIp
       cache: "no-store",
     });
   } catch (cause) {
-    throw new ApiError(503, "api_unreachable", `The Angora API (${API_URL || "API_URL is not set"}) could not be reached.`, {}, { cause });
+    throw new ApiError(503, "api_unreachable", `The Angora API (${API_URL}) could not be reached.`, {}, { cause });
   }
 }
 

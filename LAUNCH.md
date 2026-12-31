@@ -92,7 +92,7 @@ Do this once the API answers (the last check of step 2): building the website re
   | `SITE_INDEXABLE` | `false` for now (step 6 changes it) |
 
   Leave out `NEXT_PUBLIC_GA_ID` for now (step 6).
-- [ ] Deploy. If it ran without the variables (the log says "API_URL is not set"), add them under *Settings →
+- [ ] Deploy. If it ran without the variables (the log says "API_CLIENT_KEY is empty"), add them under *Settings →
       Environment Variables*, then *Deployments → ⋯ → Redeploy*: changed variables only reach new deployments.
 - [ ] *Settings → Domains*: add `www.angora.pk`, the shop's address, and `angora.pk` redirecting to it.
 - [ ] cPanel's *Zone Editor*, for `angora.pk` (the `mail` and `MX` records of step 2 come first):
@@ -126,6 +126,7 @@ At `https://www.angora.pk/admin`, log in with the first staff account.
 
 The shop is live but hidden from Google until step 6. With your own email address and phone number:
 
+- [ ] Open a product: its photos show.
 - [ ] Place an order as a guest. The confirmation email arrives in your inbox (not in spam), and the shop's notice
       arrives at info@angora.pk. If emails do not arrive, check `MAIL_*` in the API's `.env` and
       `storage/logs/api-<date>.log` on the hosting.

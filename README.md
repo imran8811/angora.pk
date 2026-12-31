@@ -37,7 +37,7 @@ The plan, decisions and open questions are in [PLAN.md](PLAN.md). Deploying and 
 
 | Variable | Meaning |
 |---|---|
-| `API_URL` | Where the Angora API runs: `https://api.angora.pk`, or `http://127.0.0.1:8090` locally. Also where `/uploads/*` (product photos) is passed on to, fixed at build time: rebuild after changing it. |
+| `API_URL` | Where the Angora API runs: `https://api.angora.pk` (also when it is not set), or `http://127.0.0.1:8090` locally. Also where `/uploads/*` (product photos) is passed on to, fixed at build time: rebuild after changing it. |
 | `API_CLIENT_KEY` | Must equal `CLIENT_KEY` in the API's `.env` |
 | `NEXT_PUBLIC_SITE_URL` | The public address of the site, used for canonical URLs and Open Graph |
 | `SITE_INDEXABLE` | `true` only on the live site after launch. Otherwise every page is `noindex` and `robots.txt` blocks crawlers. |

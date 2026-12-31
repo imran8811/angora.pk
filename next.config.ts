@@ -1,7 +1,7 @@
 import type { NextConfig } from "next";
 
-/** Where the Angora API runs (product photos are served from it). */
-const apiUrl = process.env.API_URL ? new URL(process.env.API_URL) : null;
+/** Where the Angora API runs (product photos are served from it). The default is the same as in lib/api.ts. */
+const apiUrl = new URL(process.env.API_URL || "https://api.angora.pk");
 
 /** The live site runs on HTTPS; local copies (http://localhost) must not be pushed to HTTPS. */
 const https = (process.env.NEXT_PUBLIC_SITE_URL || "https://www.angora.pk").startsWith("https://");
@@ -46,7 +46,7 @@ const nextConfig: NextConfig = {
     return {
       // Product photos live in the API's public/uploads. Serving them through this domain keeps image addresses on
       // www.angora.pk. Before the pages, so the [department] page never answers these addresses.
-      beforeFiles: apiUrl ? [{ source: "/uploads/:path*", destination: `${apiUrl.origin}/uploads/:path*` }] : [],
+      beforeFiles: [{ source: "/uploads/:path*", destination: `${apiUrl.origin}/uploads/:path*` }],
       afterFiles: [],
       fallback: [],
     };
