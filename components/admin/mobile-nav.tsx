@@ -17,7 +17,7 @@ export function MobileNav({ footer }: { footer: ReactNode }) {
           <MenuIcon />
         </Button>
       </SheetTrigger>
-      <SheetContent side="left" className="w-72 border-none bg-denim-900 p-4 text-cotton-50">
+      <SheetContent side="left" className="w-72 border-none bg-band p-4 text-on-band">
         <SheetTitle className="sr-only">Admin menu</SheetTitle>
         <div className="flex h-full flex-col gap-6 overflow-y-auto pt-8">
           <NavLinks onNavigate={() => setOpen(false)} />

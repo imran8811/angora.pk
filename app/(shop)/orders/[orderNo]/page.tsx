@@ -13,13 +13,11 @@ export const metadata = privatePageMetadata("Your order", "/orders");
 /** An order's page without an account, opened with the key from its email link (and right after checkout). */
 export default function GuestOrderPage({ params, searchParams }: PageProps<"/orders/[orderNo]">) {
   return (
-    <section className="py-10 sm:py-14">
-      <Container>
-        <Suspense fallback={<AccountSkeleton label="Loading your order" />}>
-          <GuestOrder params={params} searchParams={searchParams} />
-        </Suspense>
-      </Container>
-    </section>
+    <Container className="pt-8 pb-20 md:pt-14 md:pb-28">
+      <Suspense fallback={<AccountSkeleton label="Loading your order" />}>
+        <GuestOrder params={params} searchParams={searchParams} />
+      </Suspense>
+    </Container>
   );
 }
 

@@ -3,8 +3,9 @@ import Link from "next/link";
 import { CheckoutForm } from "@/components/account/checkout-form";
 import { AccountSkeleton } from "@/components/account/account-skeleton";
 import { Container } from "@/components/layout/container";
+import { PageTitle } from "@/components/layout/page-title";
+import { ShopLinks } from "@/components/shop/shop-links";
 import { Button } from "@/components/ui/button";
-import { panelClass } from "@/components/forms/styles";
 import { customerApi, getCart, getCustomer } from "@/lib/account/session";
 import type { Address } from "@/lib/account/types";
 import { privatePageMetadata } from "@/lib/seo";
@@ -14,16 +15,12 @@ export const metadata = privatePageMetadata("Checkout", "/checkout");
 /** Checkout for customers and guests (owner decision 2026-12-02): cash on delivery. */
 export default function CheckoutPage() {
   return (
-    <section className="bg-cotton-100/60 py-10 sm:py-14">
-      <Container>
-        <h1 className="text-3xl font-bold tracking-[-0.02em] sm:text-4xl">Checkout</h1>
-        <div className="mt-8">
-          <Suspense fallback={<AccountSkeleton label="Loading checkout" />}>
-            <CheckoutContent />
-          </Suspense>
-        </div>
-      </Container>
-    </section>
+    <Container className="pb-20 md:pb-28">
+      <PageTitle title="Checkout" />
+      <Suspense fallback={<AccountSkeleton label="Loading checkout" />}>
+        <CheckoutContent />
+      </Suspense>
+    </Container>
   );
 }
 
@@ -31,11 +28,15 @@ async function CheckoutContent() {
   const [cart, customer] = await Promise.all([getCart(), getCustomer()]);
   if (!cart.can_checkout) {
     return (
-      <div className={`${panelClass} text-center`}>
-        <p className="font-medium">{cart.items.length === 0 ? "Your cart is empty." : "Some items in your cart need your attention first."}</p>
-        <Button asChild className="mt-5">
-          <Link href={cart.items.length === 0 ? "/" : "/cart"}>{cart.items.length === 0 ? "Continue shopping" : "Review your cart"}</Link>
-        </Button>
+      <div className="border-t border-ink pt-6">
+        <p className="text-lg">{cart.items.length === 0 ? "Your cart is empty." : "Some items in your cart need your attention first."}</p>
+        {cart.items.length === 0 ? (
+          <ShopLinks />
+        ) : (
+          <Button asChild size="lg" className="mt-6">
+            <Link href="/cart">Review your cart</Link>
+          </Button>
+        )}
       </div>
     );
   }

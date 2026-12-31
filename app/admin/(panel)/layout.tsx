@@ -8,8 +8,8 @@ import { AdminBrand, MobileBar, NavSkeleton, SidebarNav } from "@/components/adm
  */
 export default function PanelLayout({ children }: { children: React.ReactNode }) {
   return (
-    <div className="flex min-h-svh bg-cotton-50">
-      <aside className="sticky top-0 hidden h-svh w-64 shrink-0 flex-col bg-denim-900 text-cotton-50 lg:flex">
+    <div className="flex min-h-svh bg-tile/60">
+      <aside className="sticky top-0 hidden h-svh w-64 shrink-0 flex-col bg-band text-on-band lg:flex">
         <div className="px-6 pt-6">
           <AdminBrand />
         </div>
@@ -18,7 +18,7 @@ export default function PanelLayout({ children }: { children: React.ReactNode })
         </Suspense>
       </aside>
       <div className="flex min-w-0 flex-1 flex-col">
-        <header className="sticky top-0 z-30 flex h-14 items-center justify-between bg-denim-900 px-4 text-white lg:hidden">
+        <header className="sticky top-0 z-30 flex h-14 items-center justify-between bg-band px-4 text-white lg:hidden">
           <AdminBrand />
           <Suspense fallback={<span className="size-8" />}>
             <MobileBar />

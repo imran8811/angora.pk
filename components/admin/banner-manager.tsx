@@ -17,7 +17,7 @@ export function AddBannerButton() {
   return (
     <ItemDialog
       title="New banner"
-      description="The first banner fills the top of the home page; the others show below it, two side by side."
+      description="The first banner fills the first screen of the home page. One whose link is a department, e.g. /men, becomes that department's photo. Any others show after the new arrivals."
       action={saveBanner}
       submitLabel="Add banner"
       trigger={
@@ -36,7 +36,7 @@ export function BannerRows({ banners }: { banners: Banner[] }) {
     <ul className="grid gap-3">
       {banners.map((banner, index) => (
         <li key={banner.id} className="flex flex-wrap items-center gap-4 rounded-2xl border bg-white p-3 sm:p-4">
-          <div className="relative aspect-[16/9] w-40 shrink-0 overflow-hidden rounded-xl bg-cotton-100">
+          <div className="relative aspect-[16/9] w-40 shrink-0 overflow-hidden rounded-xl bg-tile">
             <Image src={mediaSrc(banner.image.path)} alt="" fill sizes="160px" className="object-cover" />
           </div>
           <div className="min-w-0 flex-1">
@@ -46,7 +46,7 @@ export function BannerRows({ banners }: { banners: Banner[] }) {
               {banner.link ? `${banner.button_label ?? "Link"} → ${banner.link}` : "No link"} · position {banner.position}
             </p>
           </div>
-          {banner.is_active ? <Pill tone="green">{index === 0 ? "Top of the home page" : "On the home page"}</Pill> : <Pill tone="muted">Off</Pill>}
+          {banner.is_active ? <Pill tone="good">{index === 0 ? "Top of the home page" : "On the home page"}</Pill> : <Pill tone="muted">Off</Pill>}
           <div className="flex">
             <ItemDialog
               title="Edit the banner"
@@ -78,7 +78,7 @@ function BannerFields({ banner }: { banner: Banner | null }) {
         <TextField label="Button text" name="button_label" defaultValue={banner?.button_label ?? ""} maxLength={40} placeholder="e.g. Shop the sale" hint="Optional; needs a link." />
         <TextField label="Link" name="link" defaultValue={banner?.link ?? ""} maxLength={255} placeholder="e.g. /men/jeans-pants" hint="A page of the shop, or https://…" />
       </div>
-      <TextField label="Position" name="position" type="number" defaultValue={banner ? String(banner.position) : ""} placeholder="At the end" hint="Lower numbers come first. The first banner fills the top of the home page." fieldClassName="sm:max-w-xs" />
+      <TextField label="Position" name="position" type="number" defaultValue={banner ? String(banner.position) : ""} placeholder="At the end" hint="Lower numbers come first. The first banner fills the first screen of the home page." fieldClassName="sm:max-w-xs" />
       <SwitchField label="On the home page" name="is_active" defaultChecked={banner?.is_active ?? true} />
     </>
   );
@@ -100,10 +100,10 @@ function BannerImage({ initial }: { initial: string | null }) {
         type="button"
         onClick={() => input.current?.click()}
         disabled={busy}
-        className="relative grid aspect-[16/9] w-full place-items-center overflow-hidden rounded-xl border border-dashed bg-cotton-50 text-sm text-muted-foreground hover:border-denim-300"
+        className="relative grid aspect-[16/9] w-full place-items-center overflow-hidden rounded-xl border border-dashed bg-tile/60 text-sm text-muted-foreground hover:border-ink"
       >
         {path ? <Image src={mediaSrc(path)} alt="" fill sizes="560px" className="object-cover" /> : null}
-        <span className="relative inline-flex items-center gap-2 rounded-full bg-white/90 px-3 py-1.5 shadow-sm">
+        <span className="relative inline-flex items-center gap-2 bg-white px-3 py-1.5">
           {busy ? <Loader2Icon className="size-4 animate-spin" /> : <ImagePlusIcon className="size-4" />}
           {busy ? "Uploading…" : path ? "Change the image" : "Choose an image"}
         </span>
@@ -120,7 +120,7 @@ function BannerImage({ initial }: { initial: string | null }) {
           event.target.value = "";
         }}
       />
-      {fieldError ? <p className="text-sm text-destructive">{fieldError}</p> : <p className="text-xs text-muted-foreground">A wide photo, at least 1600 px across. Text is placed on its left side.</p>}
+      {fieldError ? <p className="text-sm text-destructive">{fieldError}</p> : <p className="text-xs text-muted-foreground">A sharp photo, at least 2000 px across, with the person in the middle: phones show only its middle part, and the title goes over its lower part.</p>}
     </div>
   );
 }

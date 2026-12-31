@@ -1,16 +1,17 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import Image from "next/image";
 import Link from "next/link";
-import { Banknote } from "lucide-react";
 import { AddressFields } from "@/components/account/address-fields";
 import { CartTotals } from "@/components/account/cart-summary";
 import { ActionForm, CheckboxInput, FormMessage, SubmitButton, TextAreaInput, TextInput } from "@/components/forms/action-form";
-import { panelClass } from "@/components/forms/styles";
+import { blockClass, sectionClass, sectionTitleClass } from "@/components/forms/styles";
 import { placeOrder } from "@/lib/account/actions/checkout";
 import type { Address, Cart } from "@/lib/account/types";
 import { rupees, trackEvent } from "@/lib/analytics";
 import { formatPrice } from "@/lib/format";
+import { mediaSrc } from "@/lib/media";
 import { cn } from "@/lib/utils";
 
 /**
@@ -33,26 +34,23 @@ export function CheckoutForm({ cart, addresses, customerEmail }: { cart: Cart; a
   }, []);
 
   return (
-    <ActionForm action={placeOrder} fullReload className="grid grid-cols-1 items-start gap-6 lg:grid-cols-12">
-      <div className="grid gap-6 lg:col-span-7">
-        <section aria-labelledby="delivery" className={panelClass}>
-          <h2 id="delivery" className="text-lg font-semibold">
+    <ActionForm action={placeOrder} fullReload className="grid grid-cols-1 items-start gap-x-8 gap-y-12 lg:grid-cols-12 xl:gap-x-16">
+      <div className="grid gap-12 lg:col-span-7">
+        <section aria-labelledby="delivery" className={sectionClass}>
+          <h2 id="delivery" className={sectionTitleClass}>
             Delivery address
           </h2>
           <input type="hidden" name="address_id" value={choice} />
           {addresses.length > 0 ? (
-            <div role="radiogroup" aria-label="Delivery address" className="mt-5 grid gap-3">
+            <div role="radiogroup" aria-label="Delivery address" className="mt-6 grid gap-2">
               {[...addresses.map((address) => ({ value: String(address.id), address })), { value: "new", address: null }].map(({ value, address }) => (
-                <label
-                  key={value}
-                  className={cn("flex cursor-pointer gap-3 rounded-2xl border p-4 text-sm transition-colors", choice === value ? "border-denim-900 bg-denim-50/60" : "border-border hover:border-denim-300")}
-                >
-                  <input type="radio" name="address_choice" value={value} checked={choice === value} onChange={() => setChoice(value)} className="mt-0.5 accent-denim-600" />
+                <label key={value} className={cn("flex cursor-pointer gap-3 border p-4 transition-colors", choice === value ? "border-key bg-tile" : "border-edge hover:border-ink")}>
+                  <input type="radio" name="address_choice" value={value} checked={choice === value} onChange={() => setChoice(value)} className="mt-0.5 size-5 shrink-0 accent-key" />
                   {address ? (
                     <span>
                       <span className="font-medium">{address.name}</span>, {address.phone}
                       <br />
-                      <span className="text-muted-foreground">
+                      <span className="text-ink-soft">
                         {address.line1}
                         {address.line2 ? `, ${address.line2}` : ""}, {address.city}
                       </span>
@@ -65,81 +63,80 @@ export function CheckoutForm({ cart, addresses, customerEmail }: { cart: Cart; a
             </div>
           ) : null}
           {choice === "new" ? (
-            <div className="mt-5 grid gap-5">
+            <div className="mt-6 grid gap-5">
               <AddressFields />
               {customerEmail ? <CheckboxInput name="save_address" label="Save this address to my account" defaultChecked /> : null}
             </div>
           ) : null}
         </section>
 
-        <section aria-labelledby="contact" className={panelClass}>
-          <h2 id="contact" className="text-lg font-semibold">
+        <section aria-labelledby="contact" className={sectionClass}>
+          <h2 id="contact" className={sectionTitleClass}>
             Order emails
           </h2>
           {customerEmail ? (
-            <p className="mt-2 text-sm text-muted-foreground">
-              Your order confirmation goes to <strong className="text-foreground">{customerEmail}</strong>.
+            <p className="mt-4">
+              Your order confirmation goes to <strong className="font-medium">{customerEmail}</strong>.
             </p>
           ) : (
-            <div className="mt-5 grid gap-3">
+            <div className="mt-6 grid gap-3">
               <TextInput label="Email" name="email" type="email" autoComplete="email" required hint="Your order confirmation and its link go here." />
-              <p className="text-sm text-muted-foreground">
+              <p className="text-ink-soft">
                 Have an account?{" "}
-                <Link href="/login?next=/checkout" className="font-medium text-denim-600 hover:underline">
+                <Link href="/login?next=/checkout" className="font-medium text-ink underline underline-offset-4 hover:text-key">
                   Log in
                 </Link>{" "}
                 to use your saved addresses.
               </p>
             </div>
           )}
-          <div className="mt-5">
+          <div className="mt-6">
             <TextAreaInput label="Note for delivery" name="note" maxLength={500} placeholder="e.g. Please call when you are near the gate" hint="Optional." />
           </div>
         </section>
       </div>
 
-      <aside className={cn(panelClass, "grid gap-4 lg:sticky lg:top-24 lg:col-span-5")}>
-        <h2 className="text-lg font-semibold">Your order</h2>
-        <ul className="grid gap-2 text-sm">
+      <aside className={cn(blockClass, "grid gap-5 lg:sticky lg:top-[calc(var(--header-h)+1rem)] lg:col-span-5")}>
+        <h2 className={sectionTitleClass}>Your order</h2>
+        <ul className="grid gap-3">
           {cart.items.map((item) => (
-            <li key={item.id} className="flex justify-between gap-4">
-              <span className="min-w-0">
-                {item.quantity} × {item.product.name}
-                <span className="block text-xs text-muted-foreground">
-                  {item.color.name} · Size {item.size}
+            <li key={item.id} className="flex gap-3">
+              <span className="relative isolate aspect-[3/4] w-14 shrink-0 bg-paper">{item.image ? <Image src={mediaSrc(item.image.path)} alt="" fill sizes="56px" className="object-cover" /> : null}</span>
+              <span className="min-w-0 flex-1 leading-snug">
+                <span className="font-medium">{item.product.name}</span>
+                <span className="mt-0.5 block text-[15px] text-ink-soft">
+                  {item.color.name}, size {item.size}
+                  {item.quantity > 1 ? `, ${item.quantity} pieces` : ""}
                 </span>
               </span>
               <span className="shrink-0 tabular-nums">{formatPrice(item.line_paisa)}</span>
             </li>
           ))}
         </ul>
-        <div className="border-t pt-3">
+        <div className="border-t border-ink/15 pt-4">
           <CartTotals cart={cart} />
         </div>
-        <p className="flex gap-3 rounded-xl bg-denim-50 px-4 py-3 text-sm text-denim-800">
-          <Banknote aria-hidden className="mt-0.5 size-4 shrink-0" />
-          <span>
-            <strong>Cash on delivery.</strong> Pay {formatPrice(cart.total_paisa)} when your order arrives.
-          </span>
+        <p className="bg-pop px-4 py-3 text-on-pop">
+          <strong className="font-medium">Cash on delivery.</strong> Pay {formatPrice(cart.total_paisa)} when your order arrives.
         </p>
         <FormMessage />
         <SubmitButton size="lg" pendingLabel="Placing your order…">
           Place order
         </SubmitButton>
-        <p className="text-center text-xs text-muted-foreground">
+        <p className="text-sm text-ink-soft">
           By placing your order you agree to our{" "}
-          <Link href="/terms" className="underline underline-offset-2 hover:text-foreground">
+          <Link href="/terms" className="underline underline-offset-2 hover:text-ink">
             terms
           </Link>{" "}
           and{" "}
-          <Link href="/returns" className="underline underline-offset-2 hover:text-foreground">
+          <Link href="/returns" className="underline underline-offset-2 hover:text-ink">
             returns policy
           </Link>
-          .
+          .{" "}
+          <Link href="/cart" className="underline underline-offset-2 hover:text-ink">
+            Back to your cart
+          </Link>
         </p>
-        <Link href="/cart" className="text-center text-sm text-muted-foreground hover:text-foreground">
-          Back to your cart
-        </Link>
       </aside>
     </ActionForm>
   );

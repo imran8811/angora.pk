@@ -3,27 +3,23 @@ import { cva, type VariantProps } from "class-variance-authority"
 import { cn } from "cn"
 import { Slot } from "radix-ui"
 
-// Angora buttons: pill-shaped. "accent" (stitch orange) is reserved for the
-// single most important action in a section; "inverse" variants sit on dark backgrounds.
+// Angora buttons: square. "default" is the main action; "pop" sits on photos and on the maroon band.
 const buttonVariants = cva(
-  "group/button inline-flex shrink-0 items-center justify-center gap-2 rounded-full border border-transparent font-medium whitespace-nowrap transition-[background-color,border-color,color,box-shadow] duration-200 outline-none select-none focus-visible:ring-3 focus-visible:ring-ring/50 active:not-aria-[haspopup]:translate-y-px disabled:pointer-events-none disabled:opacity-50 aria-invalid:border-destructive aria-invalid:ring-3 aria-invalid:ring-destructive/20 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
+  "group/button inline-flex shrink-0 items-center justify-center gap-2 border border-transparent font-medium whitespace-nowrap transition-colors duration-200 select-none disabled:pointer-events-none disabled:opacity-50 aria-invalid:border-destructive [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
   {
     variants: {
       variant: {
-        default: "bg-primary text-primary-foreground hover:bg-denim-700",
-        accent: "bg-stitch-500 text-denim-950 hover:bg-stitch-400",
-        outline: "border-border bg-transparent text-foreground hover:border-denim-300 hover:bg-card",
-        secondary: "bg-secondary text-secondary-foreground hover:bg-cotton-200",
-        ghost: "text-foreground hover:bg-secondary aria-expanded:bg-secondary",
-        inverse: "bg-cotton-50 text-denim-950 hover:bg-white",
-        "outline-inverse": "border-white/25 text-cotton-50 hover:border-white/50 hover:bg-white/10",
-        destructive: "bg-destructive/10 text-destructive hover:bg-destructive/20 focus-visible:ring-destructive/20",
-        link: "h-auto rounded-none px-0 text-denim-600 underline-offset-4 hover:underline",
+        default: "bg-key text-on-key hover:bg-ink hover:text-paper",
+        pop: "bg-pop text-on-pop hover:bg-white hover:text-black",
+        outline: "border-edge text-ink hover:border-ink hover:bg-ink hover:text-paper",
+        ghost: "hover:bg-current/10 aria-expanded:bg-current/10",
+        "outline-inverse": "border-on-band/40 text-on-band hover:border-on-band hover:bg-on-band/10",
+        destructive: "bg-bad text-white hover:bg-ink",
       },
       size: {
         xs: "h-7 px-3 text-xs",
         sm: "h-9 px-4 text-sm",
-        default: "h-11 px-5 text-sm",
+        default: "h-11 px-5 text-[15px]",
         lg: "h-13 px-7 text-base",
         icon: "size-10",
         "icon-xs": "size-6 [&_svg:not([class*='size-'])]:size-3",

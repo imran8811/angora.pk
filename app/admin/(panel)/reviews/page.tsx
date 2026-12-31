@@ -47,7 +47,7 @@ export default async function ReviewsPage({ searchParams }: PageProps<"/admin/re
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
                   <Stars rating={review.rating} />
-                  <Link href={productUrl(review.product.slug)} target="_blank" className="font-medium hover:text-denim-600">
+                  <Link href={productUrl(review.product.slug)} target="_blank" className="font-medium hover:text-key">
                     {review.product.name}
                   </Link>
                   {review.status === "hidden" ? <Pill tone="muted">Hidden</Pill> : null}

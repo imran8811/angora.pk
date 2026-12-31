@@ -45,7 +45,7 @@ export function SizeChartManager({ charts, systems }: { charts: AdminSizeChart[]
         <section key={chart.id} className="rounded-2xl border bg-white p-5">
           <header className="flex flex-wrap items-start justify-between gap-3">
             <div>
-              <h2 className="font-heading text-lg font-semibold">{chart.name}</h2>
+              <h2 className="text-lg font-semibold">{chart.name}</h2>
               <p className="text-sm text-muted-foreground">
                 {systemLabel(chart.size_system)} · {chart.unit === "in" ? "inches" : "centimetres"} · {chart.size_rows.length} sizes · used by {chart.product_count} product
                 {chart.product_count === 1 ? "" : "s"}
@@ -174,7 +174,7 @@ function ChartFields({ chart, systems }: { chart: AdminSizeChart | null; systems
       ) : null}
       <div className="overflow-x-auto rounded-xl border">
         <table className="text-sm">
-          <thead className="bg-cotton-50">
+          <thead className="bg-tile/60">
             <tr>
               <th className="p-2 text-left font-medium">Size</th>
               {measurements.map((name, index) => (

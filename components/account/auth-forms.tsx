@@ -5,6 +5,9 @@ import Link from "next/link";
 import { ActionForm, FormMessage, SubmitButton, TextInput } from "@/components/forms/action-form";
 import { forgotPassword, login, resetPassword, signup } from "@/lib/account/actions/auth";
 import { useHydrated, useSearchParam } from "@/lib/use-search-param";
+import { cn } from "@/lib/utils";
+
+const linkClass = "font-medium text-ink underline underline-offset-4 hover:text-key";
 
 /** Messages for links that open the login page (?ended=1 etc.). */
 function LoginNotice() {
@@ -22,7 +25,7 @@ function LoginNotice() {
   if (!notice) return null;
 
   return (
-    <p role="status" className={notice.tone === "success" ? "mb-6 rounded-xl bg-emerald-50 px-4 py-3 text-sm text-emerald-800" : "mb-6 rounded-xl bg-denim-50 px-4 py-3 text-sm text-denim-800"}>
+    <p role="status" className={cn("mb-6 px-4 py-3", notice.tone === "success" ? "bg-tile text-good" : "bg-pop text-on-pop")}>
       {notice.text}
     </p>
   );
@@ -44,7 +47,7 @@ export function LoginForm() {
           autoComplete="current-password"
           required
           hint={
-            <Link href="/forgot-password" className="font-medium text-denim-600 hover:underline">
+            <Link href="/forgot-password" className={linkClass}>
               Forgot your password?
             </Link>
           }
@@ -53,9 +56,9 @@ export function LoginForm() {
         <SubmitButton size="lg" pendingLabel="Logging in…">
           Log in
         </SubmitButton>
-        <p className="text-sm text-muted-foreground">
+        <p className="text-ink-soft">
           New here?{" "}
-          <Link href={next ? `/signup?next=${encodeURIComponent(next)}` : "/signup"} className="font-medium text-denim-600 hover:underline">
+          <Link href={next ? `/signup?next=${encodeURIComponent(next)}` : "/signup"} className={linkClass}>
             Create an account
           </Link>
         </p>
@@ -94,20 +97,20 @@ export function SignupForm() {
       <SubmitButton size="lg" pendingLabel="Creating your account…">
         Create account
       </SubmitButton>
-      <p className="text-center text-xs text-muted-foreground">
+      <p className="text-sm text-ink-soft">
         By creating an account you agree to our{" "}
-        <Link href="/terms" className="underline underline-offset-2 hover:text-foreground">
+        <Link href="/terms" className="underline underline-offset-2 hover:text-ink">
           terms
         </Link>{" "}
         and{" "}
-        <Link href="/privacy" className="underline underline-offset-2 hover:text-foreground">
+        <Link href="/privacy" className="underline underline-offset-2 hover:text-ink">
           privacy policy
         </Link>
         .
       </p>
-      <p className="text-sm text-muted-foreground">
+      <p className="text-ink-soft">
         Already have an account?{" "}
-        <Link href={next ? `/login?next=${encodeURIComponent(next)}` : "/login"} className="font-medium text-denim-600 hover:underline">
+        <Link href={next ? `/login?next=${encodeURIComponent(next)}` : "/login"} className={linkClass}>
           Log in
         </Link>
       </p>
@@ -123,9 +126,9 @@ export function ForgotPasswordForm() {
       <SubmitButton size="lg" pendingLabel="Sending…">
         Email me a link
       </SubmitButton>
-      <p className="text-sm text-muted-foreground">
+      <p className="text-ink-soft">
         Remembered it?{" "}
-        <Link href="/login" className="font-medium text-denim-600 hover:underline">
+        <Link href="/login" className={linkClass}>
           Log in
         </Link>
       </p>
@@ -139,9 +142,9 @@ export function ResetPasswordForm() {
   if (!hydrated) return <div className="h-56" aria-hidden />;
   if (token === null) {
     return (
-      <p className="text-muted-foreground">
+      <p className="text-lg text-ink-soft">
         This page opens from the link in our email. Need a new link?{" "}
-        <Link href="/forgot-password" className="font-medium text-denim-600 hover:underline">
+        <Link href="/forgot-password" className={linkClass}>
           Ask for one here
         </Link>
         .

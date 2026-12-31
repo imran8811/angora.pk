@@ -30,8 +30,8 @@ function AccountTabs({ pathname }: { pathname: string | null }) {
   const [pending, startTransition] = useTransition();
 
   return (
-    <div className="flex items-end justify-between gap-4">
-      <nav aria-label="Account" className="-mb-px flex min-w-0 gap-1 overflow-x-auto">
+    <div className="flex items-center justify-between gap-6">
+      <nav aria-label="Account" className="-mb-px -ml-(--gutter) flex min-w-0 scroll-pl-(--gutter) gap-6 overflow-x-auto pl-(--gutter) [scrollbar-width:none] md:gap-8">
         {TABS.map((tab) => {
           const active = pathname !== null && (tab.href === "/account" ? pathname === "/account" : pathname.startsWith(tab.href));
           return (
@@ -40,8 +40,8 @@ function AccountTabs({ pathname }: { pathname: string | null }) {
               href={tab.href}
               aria-current={active ? "page" : undefined}
               className={cn(
-                "shrink-0 border-b-2 px-3 py-3 text-sm font-medium transition-colors sm:px-4",
-                active ? "border-stitch-500 text-foreground" : "border-transparent text-muted-foreground hover:text-foreground",
+                "flex h-13 shrink-0 items-center border-b-2 pt-0.5 transition-colors md:text-lg",
+                active ? "border-key font-medium text-key [scroll-initial-target:nearest]" : "border-transparent text-ink-soft hover:text-ink",
               )}
             >
               {tab.label}
@@ -58,9 +58,9 @@ function AccountTabs({ pathname }: { pathname: string | null }) {
             window.location.replace("/");
           })
         }
-        className="mb-2 inline-flex shrink-0 items-center gap-1.5 rounded-full px-3 py-1.5 text-sm text-muted-foreground transition-colors hover:bg-secondary hover:text-foreground disabled:opacity-60"
+        className="inline-flex min-h-11 shrink-0 items-center gap-2 underline-offset-4 hover:underline disabled:opacity-60"
       >
-        {pending ? <LoaderCircle className="size-4 animate-spin" /> : <LogOut className="size-4" />}
+        {pending ? <LoaderCircle aria-hidden className="size-4.5 animate-spin" /> : <LogOut aria-hidden className="size-4.5" strokeWidth={1.75} />}
         <span className="hidden sm:inline">Log out</span>
         <span className="sr-only sm:hidden">Log out</span>
       </button>

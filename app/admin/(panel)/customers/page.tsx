@@ -36,7 +36,7 @@ export default async function CustomersPage({ searchParams }: PageProps<"/admin/
                 <div className="min-w-0 flex-1">
                   <p className="font-medium">
                     {customer.name}{" "}
-                    {customer.status === "blocked" ? <Pill tone="red">Blocked</Pill> : null}
+                    {customer.status === "blocked" ? <Pill tone="bad">Blocked</Pill> : null}
                     {!customer.email_verified ? <Pill tone="muted">Email not confirmed</Pill> : null}
                   </p>
                   <p className="truncate text-sm text-muted-foreground">
@@ -49,7 +49,7 @@ export default async function CustomersPage({ searchParams }: PageProps<"/admin/
                 </div>
                 <span className="text-right text-sm">
                   {customer.orders > 0 ? (
-                    <Link href={`/admin/orders?${new URLSearchParams({ q: customer.email })}`} className="hover:text-denim-600">
+                    <Link href={`/admin/orders?${new URLSearchParams({ q: customer.email })}`} className="hover:text-key">
                       {customer.orders} {customer.orders === 1 ? "order" : "orders"}
                     </Link>
                   ) : (

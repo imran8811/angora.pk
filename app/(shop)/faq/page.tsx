@@ -1,7 +1,7 @@
 import type { ReactNode } from "react";
 import type { Metadata } from "next";
 import Link from "next/link";
-import { ChevronDown } from "lucide-react";
+import { Plus } from "lucide-react";
 import { PolicyPage } from "@/components/content/policy-page";
 import { formatPrice } from "@/lib/format";
 import { getSite, type Site } from "@/lib/site";
@@ -64,18 +64,20 @@ export default async function FaqPage() {
   return (
     <PolicyPage current="/faq" title="Questions and answers" updated={false}>
       {groups.map((group) => (
-        <div key={group.title} className="grid gap-3">
+        <section key={group.title} className="not-first:mt-10">
           <h2>{group.title}</h2>
-          {group.items.map((item) => (
-            <details key={item.question} className="group rounded-2xl border border-border bg-white px-5 py-4 open:pb-5">
-              <summary className="flex cursor-pointer list-none items-center justify-between gap-4 font-medium text-foreground [&::-webkit-details-marker]:hidden">
-                {item.question}
-                <ChevronDown aria-hidden className="size-4 shrink-0 text-muted-foreground transition-transform group-open:rotate-180" />
-              </summary>
-              <p className="mt-3">{item.answer}</p>
-            </details>
-          ))}
-        </div>
+          <div className="mt-5 border-t border-line">
+            {group.items.map((item) => (
+              <details key={item.question} className="group border-b border-line">
+                <summary className="flex cursor-pointer list-none items-center justify-between gap-6 py-4 font-medium transition-colors hover:text-key [&::-webkit-details-marker]:hidden">
+                  {item.question}
+                  <Plus aria-hidden className="size-5 shrink-0 transition-transform duration-300 group-open:rotate-45 motion-reduce:transition-none" strokeWidth={1.75} />
+                </summary>
+                <p className="max-w-[60ch] pb-6 text-ink-soft">{item.answer}</p>
+              </details>
+            ))}
+          </div>
+        </section>
       ))}
       <h2>Still have a question?</h2>
       <p>

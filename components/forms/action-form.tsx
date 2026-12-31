@@ -106,17 +106,17 @@ export function FormField({ label, name, required, hint, className, children }: 
   return (
     // grid-cols-1 (minmax(0, 1fr)): wide controls such as file inputs must not widen the page on phones.
     <div className={cn("grid min-w-0 grid-cols-1 content-start gap-2", className)}>
-      <label htmlFor={id} className="text-sm font-medium">
+      <label htmlFor={id} className="font-medium">
         {label}
-        {required ? <span className="text-stitch-600"> *</span> : null}
+        {required ? <span className="text-key"> *</span> : null}
       </label>
       {children({ id, name, "aria-invalid": error ? true : undefined, "aria-describedby": noteId })}
       {error ? (
-        <p id={noteId} className="text-sm text-destructive">
+        <p id={noteId} className="text-[15px] text-bad">
           {error}
         </p>
       ) : hint ? (
-        <p id={noteId} className="text-xs leading-relaxed text-muted-foreground">
+        <p id={noteId} className="text-sm text-ink-soft">
           {hint}
         </p>
       ) : null}
@@ -159,7 +159,7 @@ export function SelectInput({ label, name, hint, required, fieldClassName, class
   return (
     <FormField label={label} name={name} hint={hint} required={required} className={fieldClassName}>
       {(control) => (
-        <select {...control} {...select} required={required} className={cn(fieldClass, "pr-9", className)}>
+        <select {...control} {...select} required={required} className={cn(fieldClass, "select-arrow", className)}>
           {placeholder !== undefined ? <option value="">{placeholder}</option> : null}
           {options.map((option) => (
             <option key={option.value} value={option.value}>
@@ -179,18 +179,18 @@ export function CheckboxInput({ label, name, defaultChecked, className }: { labe
   const id = `field-${name}`;
   return (
     <div className={cn("grid gap-1.5", className)}>
-      <label htmlFor={id} className="flex items-start gap-3 text-sm leading-relaxed">
+      <label htmlFor={id} className="flex items-start gap-3">
         <input
           id={id}
           name={name}
           type="checkbox"
           defaultChecked={defaultChecked}
           aria-invalid={error ? true : undefined}
-          className="mt-0.5 size-4 shrink-0 rounded border-input accent-denim-600"
+          className="mt-0.5 size-5 shrink-0 accent-key"
         />
         <span>{label}</span>
       </label>
-      {error ? <p className="pl-7 text-sm text-destructive">{error}</p> : null}
+      {error ? <p className="pl-8 text-[15px] text-bad">{error}</p> : null}
     </div>
   );
 }
@@ -211,14 +211,14 @@ export function FormMessage({ className }: { className?: string }) {
   if (!state.message) return null;
   if (state.status === "success") {
     return (
-      <p role="status" className={cn("flex items-start gap-2 rounded-xl bg-emerald-50 px-4 py-3 text-sm text-emerald-800", className)}>
-        <CircleCheck aria-hidden className="mt-0.5 size-4 shrink-0" />
+      <p role="status" className={cn("flex items-start gap-2.5 bg-tile px-4 py-3 text-good", className)}>
+        <CircleCheck aria-hidden className="mt-0.5 size-5 shrink-0" />
         {state.message}
       </p>
     );
   }
   return (
-    <p role="alert" className={cn("rounded-xl bg-destructive/10 px-4 py-3 text-sm text-destructive", className)}>
+    <p role="alert" className={cn("border-l-4 border-bad bg-bad/5 px-4 py-3 text-bad", className)}>
       {state.message}
     </p>
   );

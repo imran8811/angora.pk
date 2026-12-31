@@ -130,7 +130,7 @@ function ColorCard({
   const label = color.name.trim() || `Colour ${index + 1}`;
 
   return (
-    <li className={cn("rounded-xl border p-3 sm:p-4", color.isActive ? "bg-white" : "bg-cotton-50")}>
+    <li className={cn("rounded-xl border p-3 sm:p-4", color.isActive ? "bg-white" : "bg-tile/60")}>
       <div className="flex flex-wrap items-start gap-x-3 gap-y-2">
         <label
           title="Swatch colour: click to pick it"
@@ -266,12 +266,12 @@ function PhotoStrip({
   };
 
   return (
-    <div className={cn("mt-3 rounded-lg transition-colors", dragging && "bg-denim-50 ring-2 ring-denim-300")} {...dropHandlers}>
+    <div className={cn("mt-3 rounded-lg transition-colors", dragging && "bg-tile ring-2 ring-key")} {...dropHandlers}>
       <ul className="flex flex-wrap gap-2">
         {photos.map((photo, index) => (
-          <li key={photo.path} className="relative aspect-[3/4] w-20 overflow-hidden rounded-lg border bg-cotton-100 sm:w-24">
+          <li key={photo.path} className="relative aspect-[3/4] w-20 overflow-hidden rounded-lg border bg-tile sm:w-24">
             <Image src={`/${photo.path}`} alt="" fill sizes="96px" className="object-cover" />
-            {index === 0 ? <span className="absolute top-1 left-1 rounded-full bg-denim-900/85 px-1.5 py-0.5 text-[10px] font-medium text-white">Main</span> : null}
+            {index === 0 ? <span className="absolute top-0 left-0 bg-ink px-1.5 py-0.5 text-[11px] font-medium text-white">Main</span> : null}
             <div className="absolute inset-x-0 bottom-0 flex justify-between bg-linear-to-t from-black/45 to-transparent p-1">
               <PhotoButton label={`Move photo ${index + 1} earlier`} disabled={index === 0} onClick={() => move(index, -1)}>
                 <ArrowLeftIcon />
@@ -286,7 +286,7 @@ function PhotoStrip({
           </li>
         ))}
         {Array.from({ length: uploading }, (_, index) => (
-          <li key={`uploading-${index}`} className="grid aspect-[3/4] w-20 place-items-center rounded-lg border border-dashed bg-cotton-50 sm:w-24">
+          <li key={`uploading-${index}`} className="grid aspect-[3/4] w-20 place-items-center rounded-lg border border-dashed bg-tile/60 sm:w-24">
             <Loader2Icon className="size-5 animate-spin text-muted-foreground" aria-label="Uploading" />
           </li>
         ))}
@@ -296,8 +296,8 @@ function PhotoStrip({
               type="button"
               onClick={() => fileInput.current?.click()}
               className={cn(
-                "flex aspect-[3/4] w-20 flex-col items-center justify-center gap-1 rounded-lg border border-dashed border-input px-1 text-center text-xs text-muted-foreground transition-colors outline-none hover:border-denim-300 hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring/40 sm:w-24",
-                dragging && "border-denim-400 text-denim-700",
+                "flex aspect-[3/4] w-20 flex-col items-center justify-center gap-1 rounded-lg border border-dashed border-input px-1 text-center text-xs text-muted-foreground transition-colors outline-none hover:border-ink hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring/40 sm:w-24",
+                dragging && "border-key text-key",
               )}
             >
               <ImagePlusIcon className="size-5" />
@@ -365,7 +365,7 @@ function PhotoButton({ label, disabled, onClick, children }: { label: string; di
       title={label}
       disabled={disabled}
       onClick={onClick}
-      className="grid size-6 place-items-center rounded-full bg-white/90 text-denim-900 shadow-sm hover:bg-white disabled:opacity-30 [&_svg]:size-3"
+      className="grid size-6 place-items-center bg-white text-ink hover:bg-tile disabled:opacity-30 [&_svg]:size-3"
     >
       {children}
     </button>

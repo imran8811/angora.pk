@@ -37,17 +37,17 @@ export default async function DashboardPage() {
 
       {toPack.length > 0 ? (
         <Panel title="Waiting to be packed" description="The oldest first.">
-          <ul className="grid gap-2">
+          <ul className="grid gap-4 sm:gap-2">
             {toPack.map((order) => (
               <li key={order.id} className="flex flex-wrap items-center gap-x-4 gap-y-1 text-sm">
-                <Link href={`/admin/orders/${order.id}`} className="font-mono font-medium hover:text-denim-600">
+                <Link href={`/admin/orders/${order.id}`} className="font-mono font-medium hover:text-key">
                   {order.order_no}
                 </Link>
-                <span className="min-w-0 flex-1 truncate text-muted-foreground">
+                <span className="min-w-0 flex-1 truncate text-muted-foreground max-sm:order-last max-sm:basis-full">
                   {order.name} · {order.city} · {order.item_count} {order.item_count === 1 ? "piece" : "pieces"}
                 </span>
                 <span className="text-xs text-muted-foreground">{formatRelative(order.placed_at)}</span>
-                <span className="w-24 text-right tabular-nums">{formatPrice(order.total_paisa)}</span>
+                <span className="ml-auto w-24 text-right tabular-nums">{formatPrice(order.total_paisa)}</span>
               </li>
             ))}
           </ul>

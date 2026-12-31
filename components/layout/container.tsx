@@ -1,6 +1,6 @@
 import { cn } from "@/lib/utils";
 
-/** Centred page width with responsive side padding. */
+/** The whole page width with the shop's side margins, so everything starts under the header's first link. */
 export function Container({ className, ...props }: React.ComponentProps<"div">) {
-  return <div className={cn("mx-auto w-full max-w-7xl px-5 sm:px-8", className)} {...props} />;
+  return <div className={cn("w-full px-(--gutter)", className)} {...props} />;
 }

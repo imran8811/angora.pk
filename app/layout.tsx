@@ -1,23 +1,13 @@
 import type { Metadata, Viewport } from "next";
-import { Bricolage_Grotesque, Geist, Geist_Mono } from "next/font/google";
+import { Archivo } from "next/font/google";
 import { siteUrl } from "@/lib/seo";
 import "./globals.css";
 
-const geistSans = Geist({
-  variable: "--font-geist-sans",
+/** The one typeface of the shop and the admin; its width axis sets the large headings wide, like the logo. */
+const archivo = Archivo({
+  variable: "--font-archivo",
   subsets: ["latin"],
-});
-
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
-  subsets: ["latin"],
-  // Small labels and codes only: not preloaded, so it does not compete with the CSS and main fonts on a slow connection.
-  preload: false,
-});
-
-const bricolage = Bricolage_Grotesque({
-  variable: "--font-bricolage",
-  subsets: ["latin"],
+  axes: ["wdth"],
 });
 
 const indexable = process.env.SITE_INDEXABLE === "true";
@@ -40,15 +30,12 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#0b132b",
+  themeColor: "#ffffff", // The same as --shop-paper in globals.css.
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html
-      lang="en"
-      className={`${geistSans.variable} ${geistMono.variable} ${bricolage.variable} h-full`}
-    >
+    <html lang="en" className={`${archivo.variable} h-full`}>
       <body className="flex min-h-full flex-col">{children}</body>
     </html>
   );

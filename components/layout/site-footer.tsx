@@ -1,7 +1,6 @@
 import Link from "next/link";
 import { cacheLife } from "next/cache";
 import { LogoMark } from "@/components/brand/logo";
-import { Container } from "@/components/layout/container";
 import { NewsletterForm } from "@/components/layout/newsletter-form";
 import { internationalPhone } from "@/lib/format";
 import { categoryUrl, departmentUrl, type ShopSections } from "@/lib/shop";
@@ -14,107 +13,94 @@ async function CurrentYear() {
   return <>{new Date().getFullYear()}</>;
 }
 
-/** Departments and categories, how to reach the shop, and the company's name. */
+const HELP = [
+  { href: "/delivery", label: "Delivery" },
+  { href: "/returns", label: "Returns and refunds" },
+  { href: "/faq", label: "Questions and answers" },
+  { href: "/account/orders", label: "Your orders" },
+];
+
+/** The newsletter, departments and categories, how to reach the shop, and the name across the whole page. */
 export function SiteFooter({ site, sections }: { site: Site; sections: ShopSections }) {
   const departments = sections.departments.filter((department) => department.product_count > 0);
   const { phone, whatsapp, email } = site.contact;
+  const contact = [
+    phone ? { href: `tel:${internationalPhone(phone)}`, label: phone } : null,
+    whatsapp ? { href: `https://wa.me/${whatsapp}`, label: "WhatsApp", external: true } : null,
+    email ? { href: `mailto:${email}`, label: email } : null,
+  ].filter((line) => line !== null);
 
   return (
-    <footer className="relative overflow-hidden bg-denim-900 text-cotton-50">
-      <div aria-hidden className="absolute inset-0 twill-texture" />
-      <Container className="relative grid gap-10 py-14 sm:grid-cols-2 lg:grid-cols-5">
+    <footer className="band px-(--gutter)">
+      <div className="grid gap-x-10 gap-y-6 py-12 md:grid-cols-2 md:items-end md:py-16">
         <div>
-          <LogoMark className="h-6 w-auto text-white" />
-          <p className="mt-4 max-w-xs text-sm text-cotton-50/70">Clothing from our own factory in Lahore, delivered across Pakistan.</p>
+          <h2 className="type-wide text-3xl md:text-4xl">New arrivals and offers by email</h2>
+          <p className="mt-3 text-on-band-soft">Now and then, never more than you want. Unsubscribe with one click.</p>
         </div>
-        {departments.map((department) => (
-          <nav key={department.slug} aria-label={department.name}>
-            <Link href={departmentUrl(department.slug)} className="font-heading text-lg font-semibold">
-              {department.name}
-            </Link>
-            <ul className="mt-3 grid gap-2 text-sm text-cotton-50/70">
-              {department.categories.map((category) => (
-                <li key={category.slug}>
-                  <Link href={categoryUrl(department.slug, category.slug)} className="hover:text-white">
-                    {category.name}
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </nav>
-        ))}
-        <nav aria-label="Help">
-          <p className="font-heading text-lg font-semibold">Help</p>
-          <ul className="mt-3 grid gap-2 text-sm text-cotton-50/70">
-            {[
-              { href: "/delivery", label: "Delivery" },
-              { href: "/returns", label: "Returns and refunds" },
-              { href: "/faq", label: "Questions and answers" },
-              { href: "/account/orders", label: "Your orders" },
-            ].map((link) => (
-              <li key={link.href}>
-                <Link href={link.href} className="hover:text-white">
-                  {link.label}
-                </Link>
-              </li>
-            ))}
-          </ul>
-        </nav>
-        {phone || whatsapp || email ? (
-          <div>
-            <Link href="/contact" className="font-heading text-lg font-semibold">
-              Contact us
-            </Link>
-            <ul className="mt-3 grid gap-2 text-sm text-cotton-50/70">
-              {phone ? (
-                <li>
-                  <a href={`tel:${internationalPhone(phone)}`} className="hover:text-white">
-                    {phone}
-                  </a>
-                </li>
-              ) : null}
-              {whatsapp ? (
-                <li>
-                  <a href={`https://wa.me/${whatsapp}`} target="_blank" rel="noopener noreferrer" className="hover:text-white">
-                    WhatsApp
-                  </a>
-                </li>
-              ) : null}
-              {email ? (
-                <li>
-                  <a href={`mailto:${email}`} className="hover:text-white">
-                    {email}
-                  </a>
-                </li>
-              ) : null}
-            </ul>
-          </div>
-        ) : null}
-      </Container>
-      <div className="relative border-t border-white/10">
-        <Container className="grid gap-4 py-8 md:grid-cols-2 md:items-center">
-          <div>
-            <p className="font-heading text-lg font-semibold">New arrivals and offers by email</p>
-            <p className="mt-1 text-sm text-cotton-50/70">Now and then, never more than you want. Unsubscribe with one click.</p>
-          </div>
-          <NewsletterForm />
-        </Container>
+        <NewsletterForm />
       </div>
-      <div className="relative border-t border-white/10">
-        <Container className="flex flex-wrap items-center justify-between gap-3 py-5 text-xs text-cotton-50/55">
-          <span>
-            © <CurrentYear /> {site.company.name}
-          </span>
-          <span className="flex gap-4">
-            <Link href="/privacy" className="hover:text-white">
-              Privacy policy
-            </Link>
-            <Link href="/terms" className="hover:text-white">
-              Terms and conditions
-            </Link>
-          </span>
-        </Container>
+
+      <div className="grid grid-cols-2 gap-x-6 gap-y-10 border-t border-on-band/20 py-12 md:grid-cols-[repeat(auto-fit,minmax(9rem,1fr))]">
+        {departments.map((department) => (
+          <FooterList
+            key={department.slug}
+            title={department.name}
+            href={departmentUrl(department.slug)}
+            links={department.categories.map((category) => ({ href: categoryUrl(department.slug, category.slug), label: category.name }))}
+          />
+        ))}
+        <FooterList title="Help" links={HELP} />
+        {contact.length > 0 ? <FooterList title="Contact us" href="/contact" links={contact} /> : null}
+      </div>
+
+      <LogoMark className="h-auto w-full text-pop" />
+
+      <div className="flex flex-wrap justify-between gap-x-6 gap-y-2 py-6 text-sm text-on-band-soft">
+        <span>
+          © <CurrentYear /> {site.company.name}
+        </span>
+        <span className="flex gap-6">
+          <Link href="/privacy" className="hover:text-on-band">
+            Privacy policy
+          </Link>
+          <Link href="/terms" className="hover:text-on-band">
+            Terms and conditions
+          </Link>
+        </span>
       </div>
     </footer>
+  );
+}
+
+type FooterLink = { href: string; label: string; external?: boolean };
+
+/** A column of the footer. A phone number, email or other website is a plain link; the shop's own pages use <Link>. */
+function FooterList({ title, href, links }: { title: string; href?: string; links: FooterLink[] }) {
+  const linkClass = "inline-block py-1.5 break-words text-on-band-soft hover:text-on-band";
+  return (
+    <nav aria-label={title} className="min-w-0">
+      {href ? (
+        <Link href={href} className="font-semibold underline-offset-4 hover:underline">
+          {title}
+        </Link>
+      ) : (
+        <p className="font-semibold">{title}</p>
+      )}
+      <ul className="mt-2 text-[15px]">
+        {links.map((link) => (
+          <li key={link.href}>
+            {link.href.startsWith("/") ? (
+              <Link href={link.href} className={linkClass}>
+                {link.label}
+              </Link>
+            ) : (
+              <a href={link.href} className={linkClass} {...(link.external ? { target: "_blank", rel: "noopener noreferrer" } : {})}>
+                {link.label}
+              </a>
+            )}
+          </li>
+        ))}
+      </ul>
+    </nav>
   );
 }

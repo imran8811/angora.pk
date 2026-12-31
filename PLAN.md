@@ -6,7 +6,7 @@ it shares no database, API or accounts with PK Apparel's websites, and nothing l
 It was planned and built as PK Apparel's retail shop (www.retail.pkapparel.com). On 2026-12-16 the owner made it a brand of
 its own, Angora (decisions 45–49), and the code moved here from `pkapparel-retail` and `pkapparel-retail-apis`.
 
-Last updated 2026-12-16.
+Last updated 2026-12-31.
 
 ## Decisions
 
@@ -59,9 +59,12 @@ Last updated 2026-12-16.
 | 44 | Fabric weight | A choice instead of text (owner, 2026-12-13): Light, Medium or Heavy. Customers see the season it suits: Light (Summer), Medium (Summer + Winter), Heavy (Winter). Weights typed before (e.g. "12 oz") are cleared by migration 0010, to be chosen again. |
 | 45 | Own brand | The retail shop became Angora, a brand of its own (owner, 2026-12-16), in new folders and repositories. |
 | 46 | PK Apparel | Not mentioned anywhere customers look: pages, emails, invoices, order numbers (owner, 2026-12-16). “Made in our own factory in Lahore” stays. |
-| 47 | Logo and colours | A text logo and an “A” icon; the colours stay as they were (owner, 2026-12-16). |
+| 47 | Logo and colours | A text logo and an “A” icon; the colours stayed as they were (owner, 2026-12-16) until decision 50. |
 | 48 | Order numbers | `AN-261216-4821`; they started with `PK-` before. Follows from decision 46. |
 | 49 | Old shop's data | Not brought along: Angora starts with an empty shop (owner, 2026-12-16). |
+| 50 | New look | Modern, like a fashion brand, with no blue and none of the old colours (owner, 2026-12-30): large wide type, square corners, large photos, and a size chosen without opening the product. The same on every page of the shop and in the admin. |
+| 51 | Colours | Maroon and tea pink, the third of the six combinations shown (owner, 2026-12-30). |
+| 52 | Large photos | Not there yet; the owner arranges them later (2026-12-30). Until then the products' own photos fill the home page. A photo added under Admin → Banners takes the whole first screen, and one that links to a department becomes that department's photo. |
 
 Starting departments: Men, Women. Boys was added on 2026-12-13 (decision 41, migration 0009).
 Starting categories: Jeans pants, Denim jackets, Jeans shorts, Cargo trousers, Chino pants, Denim skirts, T-shirts, Hoodies, Polo shirts.
@@ -91,7 +94,7 @@ MySQL                            Angora's own database
 ## What the shop will do
 
 ### Shop (www.angora.pk)
-- Home: banners, new arrivals, featured items, departments and categories
+- Home: the first banner over the whole first screen, new arrivals, other banners, the departments with their categories (as tall photos once they have banners), and how buying works. Without banners, the newest products fill the page (decision 52).
 - Department and category pages: filters by size in stock and by fit, sorted by newest or by price. A colour filter is not built: colours are named freely (“Mid blue”, “Ice blue”), so it would need colour groups first.
 - Product page: photos per colour, size picker showing what is in stock, size guide, details, reviews
 - Search
@@ -173,4 +176,5 @@ Each phase ends with something that can be tried locally.
 
 ★ marks a recommendation on a technical choice. Business choices are the owner's.
 
-None at the moment.
+1. **Large photos** (decision 52): three to five photos of people wearing the clothes, at least 2000 px across: one for the first screen of the home page and one for each department. Product photos look best on one plain background.
+2. **Order emails:** they still have the old colours. They are part of the API (`templates/email`), so changing them means deploying the API again. Bring them into maroon and tea pink? ★ Yes, before the shop opens.

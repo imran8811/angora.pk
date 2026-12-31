@@ -32,18 +32,12 @@ export default async function DepartmentPage({ params }: PageProps<"/[department
   const department = findDepartment(await getSections(), slug);
   if (!department) notFound();
   const products = await getProducts({ department: slug });
-  const names = Object.fromEntries(department.categories.map((category) => [category.slug, category.name]));
-  const labels = Object.fromEntries(products.map((product) => [product.slug, names[product.category] ?? ""]));
 
   return (
     <>
       <ShopHeading department={department} title={department.name} />
-      <Container className="pb-20">
-        {products.length > 0 ? (
-          <ProductBrowser products={products} labels={labels} />
-        ) : (
-          <p className="rounded-2xl border border-dashed border-border px-6 py-12 text-center text-muted-foreground">New products are on their way.</p>
-        )}
+      <Container className="pb-20 md:pb-28">
+        {products.length > 0 ? <ProductBrowser products={products} /> : <p className="border-t border-line py-10 text-lg text-ink-soft md:mt-8">New products are on their way.</p>}
       </Container>
     </>
   );

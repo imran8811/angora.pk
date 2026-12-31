@@ -88,7 +88,7 @@ export default async function AdminOrderPage({ params }: PageProps<"/admin/order
             <ul className="grid gap-3">
               {order.items.map((item) => (
                 <li key={item.id} className="flex items-center gap-4">
-                  <div className="relative aspect-[3/4] w-12 shrink-0 overflow-hidden rounded-lg bg-cotton-100">
+                  <div className="relative aspect-[3/4] w-12 shrink-0 overflow-hidden rounded-lg bg-tile">
                     {item.image ? <Image src={mediaSrc(item.image)} alt="" fill sizes="48px" className="object-cover" /> : null}
                   </div>
                   <div className="min-w-0 flex-1 text-sm">
@@ -179,7 +179,7 @@ export default async function AdminOrderPage({ params }: PageProps<"/admin/order
             <ol className="mb-6 grid gap-3">
               {order.events.map((event, index) => (
                 <li key={index} className="grid grid-cols-[auto_minmax(0,1fr)] gap-x-3 text-sm">
-                  <span aria-hidden className="mt-1.5 size-2 rounded-full bg-denim-300" />
+                  <span aria-hidden className="mt-1.5 size-2 rounded-full bg-edge" />
                   <div>
                     <p>
                       <span className="font-medium">{EVENT_LABELS[event.event] ?? event.event}</span>
@@ -211,11 +211,11 @@ export default async function AdminOrderPage({ params }: PageProps<"/admin/order
               {[order.address.city, order.address.postal_code].filter(Boolean).join(" ")}
             </address>
             <p className="mt-3 text-sm break-words">
-              <a href={`mailto:${order.email}`} className="text-denim-700 hover:underline">
+              <a href={`mailto:${order.email}`} className="text-key hover:underline">
                 {order.email}
               </a>
             </p>
-            {order.note ? <p className="mt-3 rounded-lg bg-cotton-100 px-3 py-2 text-sm">Note: {order.note}</p> : null}
+            {order.note ? <p className="mt-3 rounded-lg bg-tile px-3 py-2 text-sm">Note: {order.note}</p> : null}
           </Panel>
           {order.courier ? (
             <Panel title="Courier">

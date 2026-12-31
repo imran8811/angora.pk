@@ -71,7 +71,7 @@ export default async function ReportsPage({ searchParams }: PageProps<"/admin/re
             head={["Product", "Colour", "Size", "In stock"]}
             textColumns={3}
             rows={report.low_stock.map((row) => [
-              <Link key="product" href={`/admin/products/${row.product_id}`} className="hover:text-denim-600">
+              <Link key="product" href={`/admin/products/${row.product_id}`} className="hover:text-key">
                 {row.product_name}
               </Link>,
               row.color,
@@ -88,7 +88,7 @@ export default async function ReportsPage({ searchParams }: PageProps<"/admin/re
             head={["Product", "Colour", "Size", "Waiting"]}
             textColumns={3}
             rows={report.waiting.map((row) => [
-              <Link key="product" href={`/admin/products/${row.product_id}`} className="hover:text-denim-600">
+              <Link key="product" href={`/admin/products/${row.product_id}`} className="hover:text-key">
                 {row.product_name}
               </Link>,
               row.color,

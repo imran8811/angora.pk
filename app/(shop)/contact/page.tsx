@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { companyLine, ContactLines } from "@/components/content/contact-lines";
+import { companyLine, ContactLinks } from "@/components/content/contact-lines";
 import { PolicyPage } from "@/components/content/policy-page";
 import { getSite } from "@/lib/site";
 
@@ -15,7 +15,7 @@ export default async function ContactPage() {
 
   return (
     <PolicyPage current="/contact" title="Contact us" intro="Questions about an order, a return or a size? We are glad to help." updated={false}>
-      <ContactLines contact={contact} />
+      <ContactLinks contact={contact} />
       <p>About an order, please include its number (for example AN-261202-4821): it is in your order emails and on your order&apos;s page.</p>
       <h2>Before you write</h2>
       <ul>

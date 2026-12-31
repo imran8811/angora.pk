@@ -123,7 +123,7 @@ export function StockGrid({
                   onChange={() => onReason(option.value)}
                   className="peer sr-only"
                 />
-                <span className="inline-flex h-9 items-center rounded-full border border-input bg-white px-3.5 text-sm transition-colors peer-checked:border-denim-900 peer-checked:bg-denim-900 peer-checked:text-white peer-focus-visible:ring-3 peer-focus-visible:ring-ring/40 hover:border-denim-300">
+                <span className="inline-flex h-9 items-center border border-input bg-white px-3.5 text-sm transition-colors peer-checked:border-key peer-checked:bg-key peer-checked:text-on-key peer-focus-visible:ring-3 peer-focus-visible:ring-ring/40 hover:border-ink">
                   {option.label}
                 </span>
               </label>
@@ -135,9 +135,9 @@ export function StockGrid({
 
       <div className="overflow-x-auto rounded-xl border">
         <table ref={table} className="w-full border-collapse text-sm">
-          <thead className="bg-cotton-50">
+          <thead className="bg-tile/60">
             <tr>
-              <th scope="col" className="sticky left-0 z-10 bg-cotton-50 px-3 py-2 text-left font-medium">
+              <th scope="col" className="sticky left-0 z-10 bg-tile/60 px-3 py-2 text-left font-medium">
                 Colour
               </th>
               {sizes.map((size) => (
@@ -167,7 +167,7 @@ export function StockGrid({
                           onClick={() => onPieces(color.key, () => ({ ...colors[row - 1].pieces }))}
                           aria-label={`${label}: same pieces as the row above`}
                           title="Same as the row above"
-                          className="grid size-7 shrink-0 place-items-center rounded-full text-muted-foreground hover:bg-secondary hover:text-foreground"
+                          className="grid size-7 shrink-0 place-items-center text-muted-foreground hover:bg-secondary hover:text-foreground"
                         >
                           <CopyIcon className="size-3.5" />
                         </button>
@@ -220,9 +220,9 @@ export function StockGrid({
             })}
           </tbody>
           {colors.length > 1 ? (
-            <tfoot className="border-t bg-cotton-50">
+            <tfoot className="border-t bg-tile/60">
               <tr>
-                <th scope="row" className="sticky left-0 z-10 bg-cotton-50 px-3 py-2 text-left font-medium">
+                <th scope="row" className="sticky left-0 z-10 bg-tile/60 px-3 py-2 text-left font-medium">
                   Total
                 </th>
                 {columnTotals.map((total, col) => (
@@ -256,7 +256,7 @@ export function StockGrid({
           <ul className="mt-2 divide-y rounded-xl border text-sm">
             {history.map((movement) => (
               <li key={movement.id} className="flex flex-wrap items-baseline gap-x-3 gap-y-0.5 px-3 py-2">
-                <span className={cn("w-12 font-mono font-medium tabular-nums", movement.change > 0 ? "text-emerald-700" : "text-destructive")}>
+                <span className={cn("w-12 font-mono font-medium tabular-nums", movement.change > 0 ? "text-good" : "text-destructive")}>
                   {movement.change > 0 ? `+${movement.change}` : movement.change}
                 </span>
                 <span>

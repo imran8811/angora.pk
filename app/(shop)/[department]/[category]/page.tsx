@@ -46,7 +46,7 @@ export default async function CategoryPage({ params }: PageProps<"/[department]/
   return (
     <>
       <ShopHeading department={found.department} current={found.category.slug} title={categoryTitle(found.department, found.category)} />
-      <Container className="pb-20">
+      <Container className="pb-20 md:pb-28">
         <ProductBrowser products={products} />
       </Container>
     </>

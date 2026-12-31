@@ -12,9 +12,9 @@ import { cn } from "@/lib/utils";
 
 /**
  * The heart that saves a product to the wishlist (accounts only: guests go to the login page first, and come back).
- * `overlay`: a round button on a product photo.
+ * White inside a thin black line, so that it shows on light and dark photos; in the key colour inside a white line once saved.
  */
-export function WishlistButton({ slug, name, price, overlay = false, className }: { slug: string; name: string; price: number; overlay?: boolean; className?: string }) {
+export function WishlistButton({ slug, name, price, className }: { slug: string; name: string; price: number; className?: string }) {
   const { signedIn } = useUiState();
   const saved = useWishlist(signedIn);
   const isSaved = saved?.has(slug) ?? false;
@@ -49,13 +49,9 @@ export function WishlistButton({ slug, name, price, overlay = false, className }
           }
         });
       }}
-      className={cn(
-        "grid place-items-center transition-colors disabled:opacity-70",
-        overlay ? "size-9 rounded-full bg-white/90 shadow-sm ring-1 ring-black/5 backdrop-blur hover:bg-white" : "size-11 rounded-full border border-border bg-white hover:border-denim-300",
-        className,
-      )}
+      className={cn("grid size-11 place-items-center disabled:opacity-70", className)}
     >
-      {pending ? <LoaderCircle className="size-4 animate-spin" /> : <Heart className={cn("size-4.5", isSaved ? "fill-stitch-500 text-stitch-500" : "text-denim-900")} />}
+      {pending ? <LoaderCircle className="size-4 animate-spin rounded-full bg-white text-black" /> : <Heart strokeWidth={1.5} className={cn("size-5", isSaved ? "fill-key text-white" : "fill-white/70 text-black")} />}
     </button>
   );
 }

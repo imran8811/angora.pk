@@ -2,14 +2,13 @@
 
 import { ActionForm, FormMessage, SubmitButton, useActionForm } from "@/components/forms/action-form";
 import { subscribeNewsletter } from "@/lib/account/actions/newsletter";
-import { cn } from "@/lib/utils";
 
 /** The footer's newsletter sign-up (a confirmation email follows). */
 export function NewsletterForm() {
   return (
     <ActionForm action={subscribeNewsletter} className="grid gap-3">
       <EmailRow />
-      <FormMessage className="bg-white/10 text-cotton-50" />
+      <FormMessage className="rounded-none bg-on-band/10 text-on-band" />
     </ActionForm>
   );
 }
@@ -22,7 +21,7 @@ function EmailRow() {
       <label htmlFor="newsletter-email" className="sr-only">
         Your email
       </label>
-      <div className="flex gap-2">
+      <div className="flex">
         <input
           id="newsletter-email"
           name="email"
@@ -32,17 +31,14 @@ function EmailRow() {
           placeholder="Your email"
           aria-invalid={error ? true : undefined}
           aria-describedby={error ? "newsletter-email-error" : undefined}
-          className={cn(
-            "h-11 w-full min-w-0 rounded-full border border-white/20 bg-white/10 px-4 text-sm text-white outline-none placeholder:text-cotton-50/50 focus-visible:border-white/60",
-            error && "border-red-300",
-          )}
+          className="h-13 w-full min-w-0 border border-r-0 border-on-band/40 bg-transparent px-4 text-base outline-none placeholder:text-on-band-soft focus-visible:border-on-band focus-visible:ring-1 focus-visible:ring-on-band focus-visible:ring-inset aria-invalid:border-on-band"
         />
-        <SubmitButton variant="inverse" className="shrink-0">
+        <SubmitButton variant="pop" size="lg" className="shrink-0">
           Subscribe
         </SubmitButton>
       </div>
       {error ? (
-        <p id="newsletter-email-error" className="text-sm text-red-200">
+        <p id="newsletter-email-error" className="text-sm font-medium">
           {error}
         </p>
       ) : null}

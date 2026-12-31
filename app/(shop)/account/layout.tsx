@@ -9,19 +9,12 @@ import { Container } from "@/components/layout/container";
 export default function AccountLayout({ children }: LayoutProps<"/account">) {
   return (
     <>
-      <section className="border-b border-border bg-cotton-100/60">
-        <Container className="pt-8 sm:pt-10">
-          <p className="font-mono text-xs tracking-[0.2em] text-muted-foreground uppercase">Your account</p>
-          <div className="mt-4">
-            <Suspense fallback={<AccountNavFallback />}>
-              <AccountNav />
-            </Suspense>
-          </div>
-        </Container>
-      </section>
-      <section className="py-10 sm:py-14">
-        <Container>{children}</Container>
-      </section>
+      <div className="border-b border-line px-(--gutter)">
+        <Suspense fallback={<AccountNavFallback />}>
+          <AccountNav />
+        </Suspense>
+      </div>
+      <Container className="pt-8 pb-20 md:pt-14 md:pb-28">{children}</Container>
     </>
   );
 }

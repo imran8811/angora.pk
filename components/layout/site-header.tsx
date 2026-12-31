@@ -1,36 +1,38 @@
 import Link from "next/link";
 import { SearchIcon } from "lucide-react";
-import { Logo } from "@/components/brand/logo";
+import { LogoMark } from "@/components/brand/logo";
 import { AccountLink, CartLink } from "@/components/layout/account-links";
-import { Container } from "@/components/layout/container";
 import { MainNav } from "@/components/layout/main-nav";
 import { MobileNav } from "@/components/layout/mobile-nav";
-import { Button } from "@/components/ui/button";
 import type { ShopSections } from "@/lib/shop";
 
 /**
- * Sticky header: logo and the departments with their categories on the left; on the right search, the account and the
- * cart (on phones too, with the menu button).
+ * Sticky header: the departments on the left (a menu button on phones), the logo in the middle, and search, account
+ * and cart on the right. Over the home page's first screen it is see-through, and the big ANGORA there shrinks into
+ * this logo as the page scrolls (globals.css).
  */
 export function SiteHeader({ sections }: { sections: ShopSections }) {
   const departments = sections.departments.filter((department) => department.product_count > 0);
 
   return (
-    <header className="sticky top-0 z-40 border-b border-border/80 bg-cotton-50/85 backdrop-blur-md supports-[backdrop-filter]:bg-cotton-50/70">
-      <Container className="flex h-16 items-center gap-4">
-        <Logo markClassName="h-4.5 sm:h-5" />
-        <MainNav departments={departments} className="ml-6 hidden md:flex" />
-        <div className="ml-auto flex items-center gap-1">
-          <Button asChild variant="ghost" size="icon" aria-label="Search">
-            <Link href="/search">
-              <SearchIcon className="size-5" />
-            </Link>
-          </Button>
-          <AccountLink />
-          <CartLink />
-          <MobileNav departments={departments} className="md:hidden" />
+    <header className="site-header sticky top-0 z-40">
+      <div className="grid h-(--header-h) grid-cols-[1fr_auto_1fr] items-center px-(--gutter)">
+        <div className="flex">
+          <MobileNav departments={departments} className="-ml-3 md:hidden" />
+          <MainNav departments={departments} className="hidden md:block" />
         </div>
-      </Container>
+        <Link href="/" aria-label="Angora, home" className="header-logo block w-(--logo-w)">
+          <LogoMark className="h-auto w-full" />
+        </Link>
+        <div className="-mr-3 flex items-center justify-end text-[15px] font-medium md:mr-0 md:gap-6">
+          <Link href="/search" className="grid h-11 place-items-center underline-offset-4 hover:underline max-md:w-11">
+            <SearchIcon aria-hidden className="size-5 md:hidden" />
+            <span className="max-md:sr-only">Search</span>
+          </Link>
+          <AccountLink className="max-md:hidden" />
+          <CartLink />
+        </div>
+      </div>
     </header>
   );
 }

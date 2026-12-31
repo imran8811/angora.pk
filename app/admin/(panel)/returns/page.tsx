@@ -40,8 +40,8 @@ export default async function ReturnsPage({ searchParams }: PageProps<"/admin/re
         <ul className="overflow-hidden rounded-2xl border bg-white">
           {returns.map((item) => (
             <li key={item.id} className="flex flex-wrap items-center gap-x-4 gap-y-1 border-b px-4 py-3 last:border-b-0 sm:px-5">
-              <div className="min-w-0 flex-1">
-                <Link href={`/admin/orders/${item.order_id}#returns`} className="font-medium hover:text-denim-600">
+              <div className="min-w-0 flex-1 max-sm:basis-full">
+                <Link href={`/admin/orders/${item.order_id}#returns`} className="font-medium hover:text-key">
                   <span className="font-mono">{item.order_no}</span> · {item.customer_name}
                 </Link>
                 <p className="truncate text-sm text-muted-foreground">

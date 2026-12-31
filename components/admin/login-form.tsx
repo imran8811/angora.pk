@@ -43,7 +43,7 @@ export function LoginForm() {
           {state.message}
         </p>
       ) : ended ? (
-        <p role="status" className="rounded-lg bg-denim-50 px-3 py-2 text-sm text-denim-800">
+        <p role="status" className="rounded-lg bg-tile px-3 py-2 text-sm text-ink">
           Your session has ended. Please log in again.
         </p>
       ) : null}

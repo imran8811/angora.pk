@@ -18,7 +18,7 @@ function PasswordReveal({ password, email }: { password: string; email?: string 
       <p className="text-sm">
         Give this password to {email ? <strong>{email}</strong> : "the person"} in person or by phone. It is shown only once; they can change it under <em>My account</em>.
       </p>
-      <div className="flex items-center gap-2 rounded-lg border bg-cotton-50 px-3 py-2">
+      <div className="flex items-center gap-2 rounded-lg border bg-tile/60 px-3 py-2">
         <code className="min-w-0 flex-1 font-mono text-base tracking-wider break-all">{password}</code>
         <Button
           type="button"
@@ -30,7 +30,7 @@ function PasswordReveal({ password, email }: { password: string; email?: string 
             setCopied(true);
           }}
         >
-          {copied ? <CheckIcon className="text-emerald-600" /> : <CopyIcon />}
+          {copied ? <CheckIcon className="text-good" /> : <CopyIcon />}
         </Button>
       </div>
     </div>

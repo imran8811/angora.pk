@@ -2,7 +2,8 @@
 
 import { useEffect, useState, useTransition } from "react";
 import { useRouter } from "next/navigation";
-import { CircleCheck, LoaderCircle, MailWarning } from "lucide-react";
+import { CircleCheck, LoaderCircle } from "lucide-react";
+import { Button } from "@/components/ui/button";
 import { resendVerification } from "@/lib/account/actions/auth";
 import type { FormState } from "@/lib/form-state";
 import { useSearchParam } from "@/lib/use-search-param";
@@ -24,15 +25,15 @@ export function AccountNotice() {
 
   if (verify === "failed") {
     return (
-      <p role="status" className="mb-6 rounded-2xl bg-orange-50 px-5 py-4 text-sm text-stitch-700">
+      <p role="status" className="mb-8 bg-pop px-5 py-4 text-on-pop">
         That confirmation link is no longer valid. Use the button below to get a new one.
       </p>
     );
   }
   if (!text) return null;
   return (
-    <p role="status" className="mb-6 flex items-start gap-2.5 rounded-2xl bg-emerald-50 px-5 py-4 text-sm text-emerald-800">
-      <CircleCheck aria-hidden className="mt-0.5 size-4 shrink-0" />
+    <p role="status" className="mb-8 flex items-start gap-2.5 bg-tile px-5 py-4 text-good">
+      <CircleCheck aria-hidden className="mt-0.5 size-5 shrink-0" />
       {text}
     </p>
   );
@@ -65,30 +66,22 @@ export function VerifyEmailBanner({ email }: { email: string }) {
   }, [router]);
 
   return (
-    <div className="flex flex-col gap-4 rounded-2xl border border-orange-200 bg-orange-50 p-5 sm:flex-row sm:items-center sm:justify-between">
-      <div className="flex gap-3">
-        <MailWarning aria-hidden className="mt-0.5 size-5 shrink-0 text-stitch-600" />
-        <div className="min-w-0 text-sm">
-          <p className="font-semibold text-stitch-700">Please confirm your email address</p>
-          <p className="mt-1 break-words text-stitch-700">
-            We sent a link to <strong>{email}</strong>, so that your order updates reach you.
+    <div className="flex flex-col gap-4 bg-pop p-5 text-on-pop sm:flex-row sm:items-center sm:justify-between sm:p-6">
+      <div className="min-w-0">
+        <p className="text-lg font-medium">Please confirm your email address</p>
+        <p className="mt-1 break-words">
+          We sent a link to <strong className="font-medium">{email}</strong>, so that your order updates reach you.
+        </p>
+        {result?.message ? (
+          <p role="status" className="mt-2 font-medium">
+            {result.message}
           </p>
-          {result?.message ? (
-            <p role="status" className={result.status === "success" ? "mt-2 text-emerald-800" : "mt-2 text-destructive"}>
-              {result.message}
-            </p>
-          ) : null}
-        </div>
+        ) : null}
       </div>
-      <button
-        type="button"
-        disabled={pending}
-        onClick={() => startTransition(async () => setResult(await resendVerification()))}
-        className="inline-flex shrink-0 items-center justify-center gap-2 rounded-full border border-stitch-300 bg-white px-4 py-2 text-sm font-medium text-stitch-700 transition-colors hover:bg-orange-100 disabled:opacity-60"
-      >
-        {pending ? <LoaderCircle className="size-4 animate-spin" /> : null}
+      <Button type="button" disabled={pending} onClick={() => startTransition(async () => setResult(await resendVerification()))}>
+        {pending ? <LoaderCircle className="animate-spin" /> : null}
         Send a new link
-      </button>
+      </Button>
     </div>
   );
 }

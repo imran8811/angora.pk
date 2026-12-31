@@ -37,9 +37,9 @@ export function describeCode(code: DiscountCode): string {
 export function codeStatus(code: DiscountCode, today: string): { label: string; tone: Tone } {
   if (!code.is_active) return { label: "Off", tone: "muted" };
   if (code.ends_on && code.ends_on < today) return { label: "Expired", tone: "muted" };
-  if (code.starts_on && code.starts_on > today) return { label: "Scheduled", tone: "blue" };
+  if (code.starts_on && code.starts_on > today) return { label: "Scheduled", tone: "progress" };
   if (code.max_uses !== null && code.uses >= code.max_uses) return { label: "Used up", tone: "muted" };
-  return { label: "Active", tone: "green" };
+  return { label: "Active", tone: "good" };
 }
 
 export function DiscountCodeRows({ codes, today }: { codes: DiscountCode[]; today: string }) {

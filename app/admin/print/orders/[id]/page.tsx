@@ -32,7 +32,7 @@ function reachUs({ phone, whatsapp, email }: { phone: string | null; whatsapp: s
  */
 export default function PrintOrderPage({ params }: PageProps<"/admin/print/orders/[id]">) {
   return (
-    <div className="min-h-svh bg-cotton-100 py-8 print:bg-white print:py-0">
+    <div className="min-h-svh bg-tile py-8 print:bg-white print:py-0">
       <style>{"@page { size: A4; margin: 14mm; }"}</style>
       <Suspense fallback={<p className="text-center text-sm text-muted-foreground">Loading the invoice…</p>}>
         <Invoice params={params} />
@@ -61,9 +61,9 @@ async function Invoice({ params }: Pick<PageProps<"/admin/print/orders/[id]">, "
         </Link>
         <PrintButton />
       </div>
-      <main className="mx-auto max-w-[210mm] bg-white p-10 text-sm text-denim-950 shadow-sm print:max-w-none print:p-0 print:shadow-none">
+      <main className="mx-auto max-w-[210mm] bg-white p-10 text-sm text-ink shadow-sm print:max-w-none print:p-0 print:shadow-none">
         <header className="flex items-start justify-between gap-8 border-b pb-6">
-          <LogoMark className="h-8 w-auto text-brand" />
+          <LogoMark className="h-8 w-auto text-key" />
           <div className="text-right leading-relaxed">
             <p className="font-semibold">{company.legal_name || company.name}</p>
             {company.address ? <p>{company.address}</p> : null}
@@ -76,12 +76,12 @@ async function Invoice({ params }: Pick<PageProps<"/admin/print/orders/[id]">, "
 
         <div className="mt-6 flex flex-wrap items-end justify-between gap-4">
           <div>
-            <h1 className="font-heading text-2xl font-semibold">Invoice</h1>
+            <h1 className="text-2xl font-semibold">Invoice</h1>
             <p className="mt-1">
               Order <span className="font-mono font-medium">{order.order_no}</span> · {formatDay(order.placed_at)}
             </p>
           </div>
-          <p className="rounded-lg border-2 border-denim-950 px-4 py-2 text-base font-semibold">Cash on delivery: {formatPrice(order.total_paisa)}</p>
+          <p className="rounded-lg border-2 border-ink px-4 py-2 text-base font-semibold">Cash on delivery: {formatPrice(order.total_paisa)}</p>
         </div>
 
         <section className="mt-6">
@@ -99,7 +99,7 @@ async function Invoice({ params }: Pick<PageProps<"/admin/print/orders/[id]">, "
 
         <table className="mt-8 w-full border-collapse text-left">
           <thead>
-            <tr className="border-b-2 border-denim-950 text-xs tracking-wider uppercase">
+            <tr className="border-b-2 border-ink text-xs tracking-wider uppercase">
               <th className="py-2 pr-3 font-semibold">Item</th>
               <th className="py-2 pr-3 font-semibold">Colour</th>
               <th className="py-2 pr-3 font-semibold">Size</th>

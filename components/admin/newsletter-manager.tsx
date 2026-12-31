@@ -78,7 +78,7 @@ export function NewsletterRows({ newsletters, subscribers }: { newsletters: News
                   : `Sent to ${newsletter.sent} of ${newsletter.recipients}${newsletter.failed > 0 ? ` (${newsletter.failed} failed)` : ""} · started ${formatDateTime(newsletter.queued_at)}${newsletter.finished_at ? ` · finished ${formatDateTime(newsletter.finished_at)}` : ""}`}
               </p>
             </div>
-            <Pill tone={newsletter.status === "draft" ? "neutral" : newsletter.status === "sending" ? "orange" : "green"}>
+            <Pill tone={newsletter.status === "draft" ? "neutral" : newsletter.status === "sending" ? "waiting" : "good"}>
               {newsletter.status === "draft" ? "Draft" : newsletter.status === "sending" ? "Sending" : "Sent"}
             </Pill>
           </div>

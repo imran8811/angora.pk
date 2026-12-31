@@ -5,25 +5,46 @@ import type { Site } from "@/lib/site";
 export function ContactLines({ contact }: { contact: Site["contact"] }) {
   return (
     <ul>
-      {contact.phone ? (
-        <li>
-          Phone: <a href={`tel:${internationalPhone(contact.phone)}`}>{contact.phone}</a>
+      {contactLinks(contact).map((link) => (
+        <li key={link.href}>
+          {link.name}: <ContactLink {...link} />
         </li>
-      ) : null}
-      {contact.whatsapp ? (
-        <li>
-          WhatsApp:{" "}
-          <a href={`https://wa.me/${contact.whatsapp}`} target="_blank" rel="noopener noreferrer">
-            Message us on WhatsApp
-          </a>
-        </li>
-      ) : null}
-      {contact.email ? (
-        <li>
-          Email: <a href={`mailto:${contact.email}`}>{contact.email}</a>
-        </li>
-      ) : null}
+      ))}
     </ul>
+  );
+}
+
+/** The same links on the contact page itself: one under the other, in large letters. */
+export function ContactLinks({ contact }: { contact: Site["contact"] }) {
+  return (
+    <dl className="mb-4">
+      {contactLinks(contact).map((link) => (
+        <div key={link.href} className="border-b border-line py-4 first:pt-0 md:flex md:items-baseline md:justify-between md:gap-8 md:py-5">
+          <dt className="text-ink-soft">{link.name}</dt>
+          <dd className="type-wide py-1 text-[clamp(1.6rem,3.4vw,3rem)] break-words">
+            <ContactLink {...link} />
+          </dd>
+        </div>
+      ))}
+    </dl>
+  );
+}
+
+type ContactLinkProps = { name: string; href: string; label: string; external?: boolean };
+
+function contactLinks({ phone, whatsapp, email }: Site["contact"]): ContactLinkProps[] {
+  return [
+    ...(phone ? [{ name: "Phone", href: `tel:${internationalPhone(phone)}`, label: phone }] : []),
+    ...(whatsapp ? [{ name: "WhatsApp", href: `https://wa.me/${whatsapp}`, label: "Message us on WhatsApp", external: true }] : []),
+    ...(email ? [{ name: "Email", href: `mailto:${email}`, label: email }] : []),
+  ];
+}
+
+function ContactLink({ href, label, external }: ContactLinkProps) {
+  return (
+    <a href={href} {...(external ? { target: "_blank", rel: "noopener noreferrer" } : {})}>
+      {label}
+    </a>
   );
 }
 

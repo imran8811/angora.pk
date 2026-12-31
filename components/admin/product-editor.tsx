@@ -312,7 +312,7 @@ export function ProductEditor({ product, charts, catalog, history = [] }: Produc
             </div>
             {fabricSpecs.length > 0 ? (
               <div className="mt-6 border-t pt-5">
-                <h3 className="mb-4 text-sm font-semibold text-denim-950">Fabric</h3>
+                <h3 className="mb-4 text-sm font-semibold text-ink">Fabric</h3>
                 <div className="grid gap-4 sm:grid-cols-2">
                   {fabricSpecs.map((spec) => (
                     <SpecField key={spec.key} spec={spec} label={FABRIC_SPECS[spec.key]} defaultValue={product?.specs[spec.key] ?? ""} />
@@ -364,11 +364,11 @@ export function ProductEditor({ product, charts, catalog, history = [] }: Produc
             <ul className="mt-3 grid gap-2 text-sm">
               {steps.map((step) => (
                 <li key={step.label}>
-                  <a href={step.href} className="flex items-center gap-2 hover:text-denim-600">
+                  <a href={step.href} className="flex items-center gap-2 hover:text-key">
                     {step.done ? (
-                      <CheckIcon className="size-4 shrink-0 text-emerald-600" aria-label="Done:" />
+                      <CheckIcon className="size-4 shrink-0 text-good" aria-label="Done:" />
                     ) : (
-                      <CircleIcon className="size-4 shrink-0 text-stitch-500" aria-label="To do:" />
+                      <CircleIcon className="size-4 shrink-0 text-key" aria-label="To do:" />
                     )}
                     <span className={cn(step.done && "text-muted-foreground")}>{step.label}</span>
                   </a>
@@ -401,7 +401,7 @@ export function ProductEditor({ product, charts, catalog, history = [] }: Produc
         </aside>
       </div>
 
-      <div className="fixed inset-x-0 bottom-0 z-30 border-t bg-white/95 px-4 py-3 shadow-[0_-4px_16px_rgba(7,12,31,0.06)] backdrop-blur lg:hidden">
+      <div className="fixed inset-x-0 bottom-0 z-30 border-t bg-white/95 px-4 py-3 shadow-[0_-4px_16px_rgba(0,0,0,0.06)] backdrop-blur lg:hidden">
         <FormError className="mb-2" />
         <SaveButtons editing={editing} canGoLive={shownWithPhoto} compact />
       </div>
@@ -457,7 +457,7 @@ function SizesSection({
                   onChange={() => onSystem(key)}
                   className="peer sr-only"
                 />
-                <span className="inline-flex h-9 items-center rounded-full border border-input bg-white px-3.5 text-sm transition-colors peer-checked:border-denim-900 peer-checked:bg-denim-900 peer-checked:text-white peer-focus-visible:ring-3 peer-focus-visible:ring-ring/40 hover:border-denim-300">
+                <span className="inline-flex h-9 items-center border border-input bg-white px-3.5 text-sm transition-colors peer-checked:border-key peer-checked:bg-key peer-checked:text-on-key peer-focus-visible:ring-3 peer-focus-visible:ring-ring/40 hover:border-ink">
                   {systemLabel(key)}
                 </span>
               </label>
@@ -468,7 +468,7 @@ function SizesSection({
       ) : null}
       {systemError ? <p className="text-sm text-destructive">{systemError}</p> : null}
       {!systems.includes(sizeSystem) && !systemError ? (
-        <p className="text-sm text-stitch-700">{systemLabel(sizeSystem)} sizes don’t belong to this department and category. They can change once no size has stock.</p>
+        <p className="text-sm text-key">{systemLabel(sizeSystem)} sizes don’t belong to this department and category. They can change once no size has stock.</p>
       ) : null}
 
       {systemSizes ? (
@@ -486,13 +486,13 @@ function SizesSection({
                   title={hasStock ? "Has stock" : undefined}
                   className={cn(
                     "relative inline-flex h-9 min-w-11 items-center justify-center rounded-lg border px-2.5 font-mono text-sm transition-colors outline-none focus-visible:ring-3 focus-visible:ring-ring/40",
-                    on ? "border-denim-900 bg-denim-900 text-white" : "border-input bg-white hover:border-denim-300",
+                    on ? "border-key bg-key text-on-key" : "border-input bg-white hover:border-ink",
                   )}
                 >
                   {size}
                   {hasStock ? (
                     <>
-                      <span className="absolute -top-1 -right-1 size-2.5 rounded-full bg-stitch-500 ring-2 ring-white" aria-hidden />
+                      <span className="absolute -top-1 -right-1 size-2.5 rounded-full bg-key ring-2 ring-white" aria-hidden />
                       <span className="sr-only">, has stock</span>
                     </>
                   ) : null}
@@ -502,10 +502,10 @@ function SizesSection({
           </div>
           <p id="sizes-note" className={cn("flex flex-wrap items-center gap-x-3 gap-y-1", sizesError ? "text-sm text-destructive" : "text-xs text-muted-foreground")}>
             <span>{sizesError ?? `${chosen.length} chosen. Shift-click a second size to choose the ones between.`}</span>
-            <button type="button" onClick={() => onAll(true)} className="text-xs font-medium text-denim-600 hover:underline">
+            <button type="button" onClick={() => onAll(true)} className="text-xs font-medium text-key hover:underline">
               All
             </button>
-            <button type="button" onClick={() => onAll(false)} className="text-xs font-medium text-denim-600 hover:underline">
+            <button type="button" onClick={() => onAll(false)} className="text-xs font-medium text-key hover:underline">
               None
             </button>
           </p>

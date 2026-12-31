@@ -1,85 +1,86 @@
-import { Container } from "@/components/layout/container";
+import type { ReactNode } from "react";
 import { specValue, type Product } from "@/lib/shop";
+
+/** A part of the product page: its title on the left, its content beside it. */
+export function ProductSection({ id, title, children }: { id?: string; title: string; children: ReactNode }) {
+  return (
+    <section id={id} aria-label={title} className="border-t border-line px-(--gutter) py-12 md:grid md:grid-cols-12 md:gap-x-8 md:py-16">
+      <h2 className="type-wide text-3xl md:col-span-4 lg:text-4xl">{title}</h2>
+      <div className="mt-6 min-w-0 md:col-span-8 md:mt-0">{children}</div>
+    </section>
+  );
+}
 
 /** Description, details and size guide of a product (the parts that don't change with the colour). */
 export function ProductDetails({ product }: { product: Product }) {
   const paragraphs = product.description.split(/\n\s*\n/).map((text) => text.trim()).filter(Boolean);
   const chart = product.size_chart;
 
-  if (paragraphs.length === 0 && product.specs.length === 0 && !chart) return null;
-
   return (
-    <section className="border-t border-border py-14 sm:py-16">
-      <Container className="grid grid-cols-1 gap-12 lg:grid-cols-12">
-        <div className="grid min-w-0 content-start gap-12 lg:col-span-7">
-          {paragraphs.length > 0 ? (
-            <div>
-              <h2 className="text-2xl font-bold tracking-tight">About this product</h2>
-              <div className="mt-4 grid gap-4 leading-relaxed text-foreground/85">
-                {paragraphs.map((text, index) => (
-                  <p key={index} className="whitespace-pre-line">
-                    {text}
-                  </p>
-                ))}
-              </div>
-            </div>
-          ) : null}
+    <>
+      {paragraphs.length > 0 ? (
+        <ProductSection title="About this product">
+          <div className="grid max-w-[60ch] gap-4 text-lg leading-relaxed">
+            {paragraphs.map((text, index) => (
+              <p key={index} className="whitespace-pre-line">
+                {text}
+              </p>
+            ))}
+          </div>
+        </ProductSection>
+      ) : null}
 
-          {chart ? (
-            <div id="size-guide" className="scroll-mt-24">
-              <h2 className="text-2xl font-bold tracking-tight">Size guide</h2>
-              <div className="mt-4 overflow-x-auto rounded-2xl border border-border bg-white">
-                <table className="w-full min-w-[28rem] text-sm">
-                  <caption className="px-4 pt-3 pb-1 text-left text-xs text-muted-foreground">
-                    {chart.name}, in {chart.unit === "in" ? "inches" : "centimetres"}
-                    {chart.note ? `. ${chart.note}` : ""}
-                  </caption>
-                  <thead className="bg-cotton-100 text-left">
-                    <tr>
-                      <th scope="col" className="px-4 py-2.5 font-medium">
-                        Size
-                      </th>
-                      {chart.measurements.map((name) => (
-                        <th key={name} scope="col" className="px-4 py-2.5 font-medium whitespace-nowrap">
-                          {name}
-                        </th>
-                      ))}
-                    </tr>
-                  </thead>
-                  <tbody>
-                    {chart.rows.map((row) => (
-                      <tr key={row.size} className="border-t border-border">
-                        <th scope="row" className="px-4 py-2 text-left font-mono font-medium">
-                          {row.size}
-                        </th>
-                        {row.values.map((value, index) => (
-                          <td key={index} className="px-4 py-2 tabular-nums">
-                            {value || "–"}
-                          </td>
-                        ))}
-                      </tr>
+      {product.specs.length > 0 ? (
+        <ProductSection title="Details">
+          <dl className="grid gap-x-8 border-t border-line lg:grid-cols-2 lg:border-t-0">
+            {product.specs.map((spec) => (
+              <div key={spec.key} className="flex justify-between gap-6 border-b border-line py-3">
+                <dt className="text-ink-soft">{spec.label}</dt>
+                <dd className="text-right">{specValue(spec.key, spec.value)}</dd>
+              </div>
+            ))}
+          </dl>
+        </ProductSection>
+      ) : null}
+
+      {chart ? (
+        <ProductSection id="size-guide" title="Size guide">
+          <p className="text-ink-soft">
+            {chart.name}, in {chart.unit === "in" ? "inches" : "centimetres"}
+            {chart.note ? `. ${chart.note}` : ""}
+          </p>
+          <div className="-mx-(--gutter) mt-4 overflow-x-auto px-(--gutter) md:mx-0 md:px-0">
+            <table className="w-full min-w-[26rem] text-left tabular-nums">
+              <thead>
+                <tr className="border-b border-ink">
+                  <th scope="col" className="py-2.5 pr-4 font-medium">
+                    Size
+                  </th>
+                  {chart.measurements.map((name) => (
+                    <th key={name} scope="col" className="px-4 py-2.5 font-medium last:pr-0">
+                      {name}
+                    </th>
+                  ))}
+                </tr>
+              </thead>
+              <tbody>
+                {chart.rows.map((row) => (
+                  <tr key={row.size} className="border-b border-line">
+                    <th scope="row" className="py-3 pr-4 font-medium">
+                      {row.size}
+                    </th>
+                    {row.values.map((value, index) => (
+                      <td key={index} className="px-4 py-3 last:pr-0">
+                        {value || "–"}
+                      </td>
                     ))}
-                  </tbody>
-                </table>
-              </div>
-            </div>
-          ) : null}
-        </div>
-
-        {product.specs.length > 0 ? (
-          <aside className="min-w-0 lg:col-span-5">
-            <h2 className="text-2xl font-bold tracking-tight">Details</h2>
-            <dl className="mt-4 divide-y divide-border rounded-2xl border border-border bg-white">
-              {product.specs.map((spec) => (
-                <div key={spec.key} className="grid grid-cols-[8.5rem_1fr] gap-4 px-4 py-3 text-sm">
-                  <dt className="text-muted-foreground">{spec.label}</dt>
-                  <dd>{specValue(spec.key, spec.value)}</dd>
-                </div>
-              ))}
-            </dl>
-          </aside>
-        ) : null}
-      </Container>
-    </section>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </ProductSection>
+      ) : null}
+    </>
   );
 }

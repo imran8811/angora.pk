@@ -45,8 +45,8 @@ export default async function OrdersPage({ searchParams }: PageProps<"/admin/ord
           <ul className="overflow-hidden rounded-2xl border bg-white">
             {orders.map((order) => (
               <li key={order.id} className="flex flex-wrap items-center gap-x-4 gap-y-1 border-b px-4 py-3 last:border-b-0 sm:px-5">
-                <div className="min-w-0 flex-1">
-                  <Link href={`/admin/orders/${order.id}`} className="font-mono font-medium hover:text-denim-600">
+                <div className="min-w-0 flex-1 max-sm:basis-full">
+                  <Link href={`/admin/orders/${order.id}`} className="font-mono font-medium hover:text-key">
                     {order.order_no}
                   </Link>
                   <p className="truncate text-sm text-muted-foreground">

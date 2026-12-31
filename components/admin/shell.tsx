@@ -16,7 +16,7 @@ export function AdminBrand() {
   return (
     <Link href="/admin" className="flex items-center gap-3 text-white">
       <LogoMark className="h-4.5 w-auto" />
-      <span className="font-mono text-[10px] leading-[1.6] tracking-[0.22em] text-cotton-50/60 uppercase">
+      <span className="font-mono text-[10px] leading-[1.6] tracking-[0.22em] text-on-band-soft uppercase">
         Admin
       </span>
     </Link>
@@ -47,18 +47,18 @@ function StaffCard({ staff }: { staff: Staff }) {
     <div className="grid grid-cols-1 gap-2">
       <div className="min-w-0 px-3">
         <p className="truncate text-sm font-medium text-white">{staff.name}</p>
-        <p className="truncate text-xs text-cotton-50/55">{staff.email}</p>
+        <p className="truncate text-xs text-on-band-soft">{staff.email}</p>
       </div>
       <div className="flex gap-1">
         <Link
           href="/"
           target="_blank"
-          className="flex flex-1 items-center justify-center gap-1.5 rounded-lg px-2 py-1.5 text-xs text-cotton-50/75 hover:bg-white/8 hover:text-white"
+          className="flex flex-1 items-center justify-center gap-1.5 rounded-lg px-2 py-1.5 text-xs text-on-band/80 hover:bg-white/8 hover:text-white"
         >
           <ExternalLinkIcon className="size-3.5" />
           Shop
         </Link>
-        <LogoutButton className="flex flex-1 items-center justify-center gap-1.5 rounded-lg px-2 py-1.5 text-xs text-cotton-50/75 hover:bg-white/8 hover:text-white">
+        <LogoutButton className="flex flex-1 items-center justify-center gap-1.5 rounded-lg px-2 py-1.5 text-xs text-on-band/80 hover:bg-white/8 hover:text-white">
           <LogOutIcon className="size-3.5" />
           Log out
         </LogoutButton>

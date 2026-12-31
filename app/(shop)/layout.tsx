@@ -16,7 +16,12 @@ export default async function ShopLayout({ children }: LayoutProps<"/">) {
         {children}
       </main>
       <SiteFooter site={site} sections={sections} />
-      <Toaster position="bottom-center" />
+      <Toaster
+        position="bottom-center"
+        className="toaster group font-sans!"
+        style={{ "--normal-bg": "var(--shop-ink)", "--normal-text": "var(--shop-paper)", "--normal-border": "var(--shop-ink)", "--border-radius": "0px" } as React.CSSProperties}
+        toastOptions={{ classNames: { toast: "cn-toast", actionButton: "rounded-none!" } }}
+      />
       <GoogleAnalytics />
     </>
   );

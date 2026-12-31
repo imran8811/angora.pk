@@ -74,7 +74,7 @@ export function NavLinks({ onNavigate }: { onNavigate?: () => void }) {
       {SECTIONS.map((section, index) => (
         <div key={section.title ?? index} className="grid gap-0.5">
           {section.title ? (
-            <p className="px-3 pb-1 font-mono text-[10px] tracking-[0.2em] text-cotton-50/60 uppercase">{section.title}</p>
+            <p className="px-3 pb-1 font-mono text-[10px] tracking-[0.2em] text-on-band-soft uppercase">{section.title}</p>
           ) : null}
           {section.items.map((item) => {
             const active = item.href === current;
@@ -85,8 +85,8 @@ export function NavLinks({ onNavigate }: { onNavigate?: () => void }) {
                 onClick={onNavigate}
                 aria-current={active ? "page" : undefined}
                 className={cn(
-                  "flex items-center gap-3 rounded-lg px-3 py-2 text-sm text-cotton-50/75 transition-colors hover:bg-white/8 hover:text-white",
-                  active && "bg-white/12 text-white shadow-[inset_3px_0_0_var(--color-stitch-500)]",
+                  "flex items-center gap-3 rounded-lg px-3 py-2 text-sm text-on-band/80 transition-colors hover:bg-white/8 hover:text-white",
+                  active && "bg-white/12 text-white shadow-[inset_3px_0_0_var(--shop-band-pop)]",
                 )}
               >
                 <item.icon className="size-4 shrink-0" />

@@ -20,6 +20,7 @@ export function ReviewForm({ orderNo, orderKey, product }: { orderNo: string; or
   const [rating, setRating] = useState(0);
   const [photos, setPhotos] = useState<Picked[]>([]);
   const latest = useRef<Picked[]>([]);
+  const form = useRef<HTMLFormElement>(null);
   useEffect(() => {
     latest.current = photos;
   }, [photos]);
@@ -28,34 +29,36 @@ export function ReviewForm({ orderNo, orderKey, product }: { orderNo: string; or
 
   if (!open) {
     return (
-      <Button variant="outline" size="sm" onClick={() => setOpen(true)}>
-        <Star /> Write a review
+      <Button variant="outline" className="justify-self-start" onClick={() => setOpen(true)}>
+        Write a review
       </Button>
     );
   }
 
   return (
     <ActionForm
+      ref={form}
       action={submitReview.bind(null, orderNo, orderKey)}
-      prepare={async (form) => {
+      prepare={async (data) => {
         // Photos are shrunk in the browser (phone photos are often 5–12 MB), then sent with the review.
-        form.delete("photos");
-        for (const photo of photos) form.append("photos", await prepareImage(photo.file, 1600, 600 * 1024));
-        return form;
+        data.delete("photos");
+        for (const photo of photos) data.append("photos", await prepareImage(photo.file, 1600, 600 * 1024));
+        return data;
       }}
       onSuccess={(state) => {
+        form.current?.closest("li")?.scrollIntoView({ behavior: "instant" });
         setOpen(false);
         if (state.message) toast.success(state.message);
       }}
-      className="grid gap-5 rounded-2xl border border-border p-5"
+      className="grid max-w-3xl gap-6"
     >
       <input type="hidden" name="product" value={product.slug} />
       <input type="hidden" name="rating" value={rating || ""} />
       <fieldset aria-describedby="rating-error">
-        <legend className="mb-2 text-sm font-medium">
-          Your rating of {product.name} <span className="text-stitch-600">*</span>
+        <legend className="mb-2 font-medium">
+          Your rating of {product.name} <span className="text-key">*</span>
         </legend>
-        <div role="radiogroup" aria-label="Rating" className="flex items-center gap-1">
+        <div role="radiogroup" aria-label="Rating" className="-ml-1.5 flex items-center">
           {RATINGS.map((label, index) => (
             <button
               key={label}
@@ -64,19 +67,19 @@ export function ReviewForm({ orderNo, orderKey, product }: { orderNo: string; or
               aria-checked={rating === index + 1}
               aria-label={`${index + 1} out of 5: ${label}`}
               onClick={() => setRating(index + 1)}
-              className="rounded-md p-0.5"
+              className="p-1.5"
             >
-              <Star aria-hidden className={cn("size-7", index < rating ? "fill-stitch-500 text-stitch-500" : "text-cotton-300")} />
+              <Star aria-hidden strokeWidth={1.25} className={cn("size-8 text-key", index < rating && "fill-key")} />
             </button>
           ))}
-          <span className="ml-2 text-sm text-muted-foreground">{rating > 0 ? RATINGS[rating - 1] : ""}</span>
+          <span className="ml-2">{rating > 0 ? RATINGS[rating - 1] : ""}</span>
         </div>
         <FieldError name="rating" id="rating-error" />
       </fieldset>
       <TextInput label="Title" name="title" maxLength={120} placeholder="e.g. Perfect fit" hint="Optional." />
       <TextAreaInput label="Your review" name="body" required minLength={10} maxLength={2000} rows={4} placeholder="How is the fit, the fabric, the colour?" />
       <PhotoPicker photos={photos} onChange={setPhotos} />
-      <p className="text-xs text-muted-foreground">Your review shows on the product&apos;s page with your first name and the initial of your last name.</p>
+      <p className="text-sm text-ink-soft">Your review shows on the product&apos;s page with your first name and the initial of your last name.</p>
       <FormMessage />
       <div className="flex flex-wrap gap-3">
         <SubmitButton pendingLabel="Sending…" disabled={rating === 0}>
@@ -94,7 +97,7 @@ function FieldError({ name, id }: { name: string; id: string }) {
   const { state } = useActionForm();
   const error = state.fields?.[name];
   return error ? (
-    <p id={id} className="mt-2 text-sm text-destructive">
+    <p id={id} className="mt-2 text-[15px] text-bad">
       {error}
     </p>
   ) : null;
@@ -104,10 +107,10 @@ function FieldError({ name, id }: { name: string; id: string }) {
 function PhotoPicker({ photos, onChange }: { photos: Picked[]; onChange: (photos: Picked[]) => void }) {
   return (
     <div className="grid gap-2" aria-describedby="photos-error">
-      <p className="text-sm font-medium">Photos</p>
+      <p className="font-medium">Photos</p>
       <div className="flex flex-wrap gap-2">
         {photos.map((photo, index) => (
-          <div key={photo.url} className="relative size-20 overflow-hidden rounded-xl ring-1 ring-border">
+          <div key={photo.url} className="relative size-24 bg-tile">
             {/* eslint-disable-next-line @next/next/no-img-element -- a local preview of a file not uploaded yet */}
             <img src={photo.url} alt={`Photo ${index + 1}`} className="size-full object-cover" />
             <button
@@ -117,15 +120,15 @@ function PhotoPicker({ photos, onChange }: { photos: Picked[]; onChange: (photos
                 URL.revokeObjectURL(photo.url);
                 onChange(photos.filter((_, position) => position !== index));
               }}
-              className="absolute top-1 right-1 grid size-6 place-items-center rounded-full bg-white/90 shadow"
+              className="absolute top-0 right-0 grid size-9 place-items-center bg-paper"
             >
-              <X className="size-3.5" />
+              <X className="size-4" />
             </button>
           </div>
         ))}
         {photos.length < 3 ? (
-          <label className="grid size-20 cursor-pointer place-items-center rounded-xl border border-dashed border-border text-muted-foreground hover:border-denim-300 hover:text-foreground">
-            <ImagePlus aria-hidden className="size-5" />
+          <label className="grid size-24 cursor-pointer place-items-center border border-edge text-ink-soft transition-colors focus-within:border-ink hover:border-ink hover:text-ink">
+            <ImagePlus aria-hidden className="size-6" strokeWidth={1.5} />
             <span className="sr-only">Add photos</span>
             <input
               type="file"
@@ -141,7 +144,7 @@ function PhotoPicker({ photos, onChange }: { photos: Picked[]; onChange: (photos
           </label>
         ) : null}
       </div>
-      <p className="text-xs text-muted-foreground">Optional. Up to 3 photos of the piece.</p>
+      <p className="text-sm text-ink-soft">Optional. Up to 3 photos of the piece.</p>
       <FieldError name="photos" id="photos-error" />
     </div>
   );

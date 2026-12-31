@@ -12,8 +12,8 @@ import { cn } from "@/lib/utils";
 
 export const metadata: Metadata = { title: "Products" };
 
-const STATUS: Record<ProductStatus, { label: string; tone: "green" | "neutral" | "muted" }> = {
-  active: { label: "In the shop", tone: "green" },
+const STATUS: Record<ProductStatus, { label: string; tone: "good" | "neutral" | "muted" }> = {
+  active: { label: "In the shop", tone: "good" },
   draft: { label: "Draft", tone: "neutral" },
   archived: { label: "Archived", tone: "muted" },
 };
@@ -67,7 +67,7 @@ export default async function ProductsPage({ searchParams }: PageProps<"/admin/p
           <ul className="overflow-hidden rounded-2xl border bg-white">
             {products.map((product) => (
               <li key={product.id} className="flex items-center gap-4 border-b px-4 py-3 last:border-b-0 sm:px-5">
-                <div className="relative aspect-[3/4] w-12 shrink-0 overflow-hidden rounded-lg bg-cotton-100">
+                <div className="relative aspect-[3/4] w-12 shrink-0 overflow-hidden rounded-lg bg-tile">
                   {product.thumbnail ? (
                     <Image src={`/${product.thumbnail}`} alt="" fill sizes="48px" className="object-cover" />
                   ) : (
@@ -75,7 +75,7 @@ export default async function ProductsPage({ searchParams }: PageProps<"/admin/p
                   )}
                 </div>
                 <div className="min-w-0 flex-1">
-                  <Link href={`/admin/products/${product.id}`} className="font-medium hover:text-denim-600">
+                  <Link href={`/admin/products/${product.id}`} className="font-medium hover:text-key">
                     {product.name}
                   </Link>
                   <p className="mt-0.5 truncate text-xs text-muted-foreground">

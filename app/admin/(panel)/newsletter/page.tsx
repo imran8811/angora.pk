@@ -17,7 +17,7 @@ export default async function NewsletterPage() {
         description="Customers sign up at the bottom of every page and confirm by email. Newsletters go out from the shop's address, a batch at a time, each with an unsubscribe link."
         actions={<NewNewsletterButton />}
       />
-      <div className="mb-6 grid grid-cols-3 gap-3">
+      <div className="mb-6 grid grid-cols-2 gap-3 sm:grid-cols-3">
         <StatTile label="Subscribed" value={subscribers.subscribed} />
         <StatTile label="Not confirmed yet" value={subscribers.pending} note="Removed after 30 days" />
         <StatTile label="Unsubscribed" value={subscribers.unsubscribed} />

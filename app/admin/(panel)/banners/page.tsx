@@ -15,11 +15,11 @@ export default async function BannersPage() {
     <>
       <PageHeader
         title="Banners"
-        description="Banners on the home page, e.g. for a sale or new arrivals. The first one fills the top of the page; without banners, the page shows its own welcome text."
+        description="Photos on the home page, e.g. for a sale or new arrivals. The first one fills the first screen, and one whose link is a department (e.g. /men) becomes that department's photo. Without banners, the home page is filled with your newest products."
         actions={<AddBannerButton />}
       />
       {banners.length === 0 ? (
-        <EmptyState title="No banners yet">Add one with “New banner”: an image, a title and a link to a page of the shop.</EmptyState>
+        <EmptyState title="No banners yet">The home page shows your newest products until you add one. Use “New banner” when you have a large photo (at least 2000 px across): give it a title and a link to a page of the shop.</EmptyState>
       ) : (
         <BannerRows banners={[...shown, ...banners.filter((banner) => !banner.is_active)]} />
       )}

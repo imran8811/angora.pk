@@ -5,7 +5,11 @@
  */
 
 export const fieldClass =
-  "h-11 w-full min-w-0 rounded-xl border border-input bg-white px-3.5 text-base outline-none transition-colors placeholder:text-muted-foreground focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/40 disabled:opacity-60 aria-invalid:border-destructive aria-invalid:ring-3 aria-invalid:ring-destructive/15 md:text-sm";
+  "h-12 w-full min-w-0 border border-edge bg-paper px-3.5 text-base text-ink outline-none transition-colors placeholder:text-ink-soft focus-visible:border-ink focus-visible:ring-1 focus-visible:ring-ink disabled:opacity-60 aria-invalid:border-bad aria-invalid:ring-1 aria-invalid:ring-bad";
 
-/** White card that holds a form or a block of account content. */
-export const panelClass = "rounded-3xl border border-border bg-card p-6 sm:p-8";
+/** A part of a page under a line, with its heading in large letters. */
+export const sectionClass = "border-t border-ink pt-5 md:pt-6";
+export const sectionTitleClass = "type-wide text-2xl md:text-3xl";
+
+/** The block that stands apart on a page, such as the totals of an order. */
+export const blockClass = "bg-tile p-5 sm:p-7";

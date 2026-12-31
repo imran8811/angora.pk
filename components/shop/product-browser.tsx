@@ -1,9 +1,11 @@
 "use client";
 
 import { useState, useSyncExternalStore } from "react";
-import { XIcon } from "lucide-react";
-import { ProductCard } from "@/components/shop/product-card";
-import { compareSizes, SORTS, type ProductCard as Card, type ShopSort } from "@/lib/shop";
+import { SlidersHorizontalIcon, XIcon } from "lucide-react";
+import { ProductTile } from "@/components/shop/product-tile";
+import { Button } from "@/components/ui/button";
+import { Sheet, SheetClose, SheetContent, SheetDescription, SheetTitle, SheetTrigger } from "@/components/ui/sheet";
+import { compareSizes, SORTS, type ProductCard, type ShopSort } from "@/lib/shop";
 import { cn } from "@/lib/utils";
 
 type Filters = { sizes: string[]; fits: string[]; sale: boolean; sort: ShopSort };
@@ -36,9 +38,9 @@ function writeAddress(filters: Filters) {
 
 /**
  * Products with filters by size (in stock), fit and sale, and a sort. Everything happens in the browser: the page itself
- * is static. Sold-out products come last. `labels`: the category name of each product, when the list mixes categories.
+ * is static. Sold-out products come last. On phones the filters open as a panel, so the products come first.
  */
-export function ProductBrowser({ products, labels }: { products: Card[]; labels?: Record<string, string> }) {
+export function ProductBrowser({ products }: { products: ProductCard[] }) {
   const fromAddress = useAddressFilters();
   const [chosen, setChosen] = useState<Filters | null>(null);
   const filters = chosen ?? fromAddress ?? { sizes: [], fits: [], sale: false, sort: "newest" };
@@ -66,97 +68,139 @@ export function ProductBrowser({ products, labels }: { products: Card[]; labels?
         a.index - b.index,
     )
     .map(({ product }) => product);
-  const filtered = filters.sizes.length > 0 || filters.fits.length > 0 || filters.sale;
+  const chosenCount = filters.sizes.length + filters.fits.length + (filters.sale ? 1 : 0);
+  const clear = () => update({ sizes: [], fits: [], sale: false });
+  const count = `${shown.length} product${shown.length === 1 ? "" : "s"}`;
+
+  const groups = [
+    sizes.length > 1 ? (
+      <FilterGroup key="size" label="Size" hint="in stock">
+        {sizes.map((size) => (
+          <Option key={size} active={filters.sizes.includes(size)} onClick={() => update({ sizes: toggle(filters.sizes, size) })}>
+            {size}
+          </Option>
+        ))}
+      </FilterGroup>
+    ) : null,
+    fits.length > 1 ? (
+      <FilterGroup key="fit" label="Fit">
+        {fits.map((fit) => (
+          <Option key={fit} active={filters.fits.includes(fit)} onClick={() => update({ fits: toggle(filters.fits, fit) })}>
+            {fit}
+          </Option>
+        ))}
+      </FilterGroup>
+    ) : null,
+    anyOnSale ? (
+      <FilterGroup key="sale" label="Offers">
+        <Option active={filters.sale} onClick={() => update({ sale: !filters.sale })}>
+          On sale
+        </Option>
+      </FilterGroup>
+    ) : null,
+  ].filter((group) => group !== null);
 
   return (
-    <div className="grid gap-8">
-      <div className="grid gap-4 rounded-2xl border border-border bg-white p-4 sm:p-5">
-        {sizes.length > 1 ? (
-          <FilterRow label="Size" hint="in stock">
-            {sizes.map((size) => (
-              <Chip key={size} active={filters.sizes.includes(size)} onClick={() => update({ sizes: toggle(filters.sizes, size) })} mono>
-                {size}
-              </Chip>
-            ))}
-          </FilterRow>
+    <>
+      <div className="mt-3 flex items-center justify-between gap-x-8 border-y border-line py-1.5 md:mt-5 md:py-3">
+        {groups.length > 0 ? (
+          <>
+            <Sheet>
+              <SheetTrigger className="-ml-1 flex min-h-11 items-center gap-2 px-1 font-medium md:hidden">
+                <SlidersHorizontalIcon aria-hidden className="size-4.5" strokeWidth={1.75} /> Filter{chosenCount > 0 ? ` (${chosenCount})` : ""}
+              </SheetTrigger>
+              <SheetContent side="bottom" showCloseButton={false} className="max-h-[88svh] gap-0 border-0 text-base">
+                <div className="flex items-center justify-between px-(--gutter) pt-3">
+                  <SheetTitle className="type-wide text-2xl">Filter</SheetTitle>
+                  <SheetClose aria-label="Close" className="-mr-2.5 grid size-11 place-items-center">
+                    <XIcon aria-hidden className="size-6" strokeWidth={1.75} />
+                  </SheetClose>
+                </div>
+                <SheetDescription className="sr-only">The products behind this panel change as you choose.</SheetDescription>
+                <div className="grid gap-7 overflow-y-auto px-(--gutter) py-6">{groups}</div>
+                <div className="flex gap-2 border-t border-line p-(--gutter)">
+                  {chosenCount > 0 ? (
+                    <Button variant="outline" size="lg" onClick={clear}>
+                      Clear
+                    </Button>
+                  ) : null}
+                  <SheetClose asChild>
+                    <Button size="lg" className="flex-1">
+                      Show {count}
+                    </Button>
+                  </SheetClose>
+                </div>
+              </SheetContent>
+            </Sheet>
+            <div className="hidden flex-wrap items-center gap-x-8 gap-y-3 md:flex">
+              {groups}
+              {chosenCount > 0 ? (
+                <button type="button" onClick={clear} className="font-medium underline underline-offset-4 hover:text-key">
+                  Clear
+                </button>
+              ) : null}
+            </div>
+          </>
         ) : null}
-        {fits.length > 1 ? (
-          <FilterRow label="Fit">
-            {fits.map((fit) => (
-              <Chip key={fit} active={filters.fits.includes(fit)} onClick={() => update({ fits: toggle(filters.fits, fit) })}>
-                {fit}
-              </Chip>
-            ))}
-          </FilterRow>
-        ) : null}
-        {anyOnSale ? (
-          <FilterRow label="Offers">
-            <Chip active={filters.sale} onClick={() => update({ sale: !filters.sale })}>
-              On sale
-            </Chip>
-          </FilterRow>
-        ) : null}
-        <div className="flex flex-wrap items-center justify-between gap-3">
-          <p className="text-sm text-muted-foreground" aria-live="polite">
-            {shown.length} product{shown.length === 1 ? "" : "s"}
-            {filtered ? (
-              <button type="button" onClick={() => update({ sizes: [], fits: [], sale: false })} className="ml-3 inline-flex items-center gap-1 font-medium text-denim-700 hover:underline">
-                <XIcon className="size-3.5" /> Clear filters
-              </button>
-            ) : null}
+        <div className="ml-auto flex shrink-0 items-center gap-x-4 self-start">
+          <p aria-live="polite" className="text-[15px] text-ink-soft tabular-nums">
+            {count}
           </p>
-          <label className="flex items-center gap-2 text-sm text-muted-foreground">
-            Sort
-            <select
-              value={filters.sort}
-              onChange={(event) => update({ sort: event.target.value as ShopSort })}
-              className="h-9 rounded-full border border-input bg-white px-3 text-sm text-foreground outline-none focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/40"
-            >
-              {SORTS.map((option) => (
-                <option key={option.value} value={option.value}>
-                  {option.label}
-                </option>
-              ))}
-            </select>
-          </label>
+          <select
+            aria-label="Sort"
+            value={filters.sort}
+            onChange={(event) => update({ sort: event.target.value as ShopSort })}
+            className="select-arrow field-sizing-content h-11 max-w-[11rem] bg-[position:right_0.25rem_center] pr-6 pl-1 text-base font-medium md:h-9 md:text-[15px]"
+          >
+            {SORTS.map((option) => (
+              <option key={option.value} value={option.value}>
+                {option.label}
+              </option>
+            ))}
+          </select>
         </div>
       </div>
 
       {shown.length > 0 ? (
-        <ul className="grid grid-cols-2 gap-x-4 gap-y-8 sm:gap-x-6 md:grid-cols-3 xl:grid-cols-4">
+        <ul className="mt-4 grid grid-cols-2 gap-x-2 gap-y-8 md:mt-6 md:grid-cols-3 md:gap-x-3 md:gap-y-10 lg:grid-cols-4">
           {shown.map((product, index) => (
-            <li key={product.slug}>
-              <ProductCard product={product} label={labels?.[product.slug]} preload={index === 0} />
+            <li key={product.slug} className="min-w-0">
+              <ProductTile product={product} preload={index < 2} sizes="(min-width: 1024px) 25vw, (min-width: 768px) 33vw, 50vw" />
             </li>
           ))}
         </ul>
       ) : (
-        <p className="rounded-2xl border border-dashed border-border px-6 py-12 text-center text-muted-foreground">No products match these filters.</p>
+        <div className="py-16 md:py-24">
+          <p className="type-wide max-w-[18ch] text-3xl md:text-5xl">No products match these filters.</p>
+          <Button variant="outline" size="lg" className="mt-6" onClick={clear}>
+            Clear the filters
+          </Button>
+        </div>
       )}
-    </div>
+    </>
   );
 }
 
-function FilterRow({ label, hint, children }: { label: string; hint?: string; children: React.ReactNode }) {
+/** A filter with its choices: beside its name on wide screens, under it in the panel on phones. */
+function FilterGroup({ label, hint, children }: { label: string; hint?: string; children: React.ReactNode }) {
   return (
-    <div className="flex flex-wrap items-center gap-2" role="group" aria-label={hint ? `${label} (${hint})` : label}>
-      <span className="w-14 shrink-0 text-sm font-medium">{label}</span>
-      {children}
+    <div role="group" aria-label={hint ? `${label} (${hint})` : label} className="grid gap-3 md:flex md:items-center">
+      <span className="font-medium md:text-[15px]">
+        {label}
+        {hint ? <span className="font-normal text-ink-soft md:hidden"> {hint}</span> : null}
+      </span>
+      <div className="flex flex-wrap gap-1">{children}</div>
     </div>
   );
 }
 
-function Chip({ active, onClick, mono, children }: { active: boolean; onClick: () => void; mono?: boolean; children: React.ReactNode }) {
+function Option({ active, onClick, children }: { active: boolean; onClick: () => void; children: React.ReactNode }) {
   return (
     <button
       type="button"
       aria-pressed={active}
       onClick={onClick}
-      className={cn(
-        "min-w-10 rounded-full border px-3 py-1.5 text-sm transition-colors",
-        mono && "font-mono",
-        active ? "border-denim-900 bg-denim-900 text-white" : "border-border bg-white hover:border-denim-300",
-      )}
+      className={cn("h-11 min-w-12 border px-3 text-[15px] tabular-nums transition-colors md:h-9 md:min-w-10 md:px-2.5", active ? "border-key bg-key text-on-key" : "border-edge hover:border-ink")}
     >
       {children}
     </button>

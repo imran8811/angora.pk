@@ -28,9 +28,9 @@ export function SectionManager({
   const systemLabel = (key: string) => sizeSystems.find((system) => system.key === key)?.label.toLowerCase() ?? key;
 
   return (
-    <div className="grid items-start gap-6 lg:grid-cols-2">
+    <div className="grid grid-cols-1 items-start gap-6 lg:grid-cols-2">
       <Panel title="Departments" description="Each has a page at its own address, e.g. /men. A category shows in a department's menu once it has a product there.">
-        <ul className="grid gap-2">
+        <ul className="grid grid-cols-1 gap-2">
           {departments.map((department) => (
             <Row
               key={department.id}
@@ -69,7 +69,7 @@ export function SectionManager({
       </Panel>
 
       <Panel title="Categories" description="A category's kind of garment sets the details and sizes of its products.">
-        <ul className="grid gap-2">
+        <ul className="grid grid-cols-1 gap-2">
           {categories.map((category) => (
             <Row
               key={category.id}

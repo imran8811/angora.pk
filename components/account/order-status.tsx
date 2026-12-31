@@ -1,16 +1,12 @@
 import { ORDER_STATUS_LABELS, type OrderStatus } from "@/lib/account/types";
 import { cn } from "@/lib/utils";
 
-const TONES: Record<OrderStatus, string> = {
-  placed: "bg-denim-50 text-denim-800",
-  packed: "bg-denim-50 text-denim-800",
-  shipped: "bg-denim-50 text-denim-800",
-  delivered: "bg-emerald-50 text-emerald-800",
-  undelivered: "bg-cotton-100 text-foreground",
-  cancelled: "bg-cotton-100 text-foreground",
-};
-
-/** An order's status, as the customer sees it. */
-export function OrderStatusBadge({ status, className }: { status: OrderStatus; className?: string }) {
-  return <span className={cn("rounded-full px-2.5 py-0.5 text-xs font-medium", TONES[status], className)}>{ORDER_STATUS_LABELS[status] ?? status}</span>;
+/** An order's status, as the customer sees it: in colour while the order is on its way or delivered. */
+export function OrderStatusLabel({ status, className }: { status: OrderStatus; className?: string }) {
+  const stopped = status === "cancelled" || status === "undelivered";
+  return (
+    <span className={cn("inline-block px-2.5 py-1 text-sm font-medium whitespace-nowrap", stopped ? "bg-tile text-ink" : status === "delivered" ? "bg-key text-on-key" : "bg-pop text-on-pop", className)}>
+      {ORDER_STATUS_LABELS[status] ?? status}
+    </span>
+  );
 }

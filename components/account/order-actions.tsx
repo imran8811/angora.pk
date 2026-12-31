@@ -1,7 +1,7 @@
 "use client";
 
-import { useState, useTransition } from "react";
-import { LoaderCircle, Undo2 } from "lucide-react";
+import { useRef, useState, useTransition } from "react";
+import { LoaderCircle } from "lucide-react";
 import { toast } from "sonner";
 import { ActionForm, FormMessage, SubmitButton, TextAreaInput, TextInput, useActionForm } from "@/components/forms/action-form";
 import { Button } from "@/components/ui/button";
@@ -33,9 +33,7 @@ export function CancelOrderButton({ orderNo, orderKey }: { orderNo: string; orde
   return (
     <AlertDialog open={open} onOpenChange={setOpen}>
       <AlertDialogTrigger asChild>
-        <Button variant="outline" size="sm">
-          Cancel order
-        </Button>
+        <Button variant="outline">Cancel order</Button>
       </AlertDialogTrigger>
       <AlertDialogContent>
         <AlertDialogHeader>
@@ -74,7 +72,7 @@ function GroupError({ name }: { name: string }) {
   const { state } = useActionForm();
   const error = state.fields?.[name];
   return error ? (
-    <p id={`${name}-error`} className="text-sm text-destructive">
+    <p id={`${name}-error`} className="text-[15px] text-bad">
       {error}
     </p>
   ) : null;
@@ -84,38 +82,42 @@ function GroupError({ name }: { name: string }) {
 export function ReturnRequestForm({ order, orderKey }: { order: Order; orderKey: string | null }) {
   const [open, setOpen] = useState(false);
   const [method, setMethod] = useState<RefundMethod | null>(null);
+  const form = useRef<HTMLFormElement>(null);
   const items = order.items.filter((item) => item.returnable > 0);
 
   if (!open) {
     return (
-      <Button variant="outline" onClick={() => setOpen(true)}>
-        <Undo2 /> Return pieces
+      <Button variant="outline" className="justify-self-start" onClick={() => setOpen(true)}>
+        Return pieces
       </Button>
     );
   }
 
   return (
     <ActionForm
+      ref={form}
       action={requestReturn.bind(null, order.order_no, orderKey)}
       onSuccess={(state) => {
+        // The long form goes away: show the request it made, not the page's foot.
+        form.current?.closest("section")?.scrollIntoView({ behavior: "instant" });
         setOpen(false);
         if (state.message) toast.success(state.message);
       }}
-      className="grid gap-6 rounded-2xl border border-border p-5 sm:p-6"
+      className="grid max-w-3xl gap-8"
     >
       <fieldset className="grid gap-3" aria-describedby="items-error">
-        <legend className="mb-3 text-sm font-medium">
-          Pieces to return <span className="text-stitch-600">*</span>
+        <legend className="mb-3 font-medium">
+          Pieces to return <span className="text-key">*</span>
         </legend>
         {items.map((item) => (
-          <div key={item.id} className="flex items-center justify-between gap-4">
-            <label htmlFor={`qty-${item.id}`} className="min-w-0 text-sm">
+          <div key={item.id} className="flex items-center justify-between gap-4 border-b border-line pb-3">
+            <label htmlFor={`qty-${item.id}`} className="min-w-0">
               <span className="font-medium">{item.product.name}</span>
-              <span className="block text-muted-foreground">
-                {item.color} · Size <span className="font-mono">{item.size}</span> · {formatPrice(item.price_paisa)} each
+              <span className="block text-ink-soft">
+                {item.color}, size {item.size}, {formatPrice(item.price_paisa)} each
               </span>
             </label>
-            <select id={`qty-${item.id}`} name={`qty-${item.id}`} data-field="items" defaultValue="0" className={cn(fieldClass, "w-20 shrink-0")}>
+            <select id={`qty-${item.id}`} name={`qty-${item.id}`} data-field="items" defaultValue="0" className={cn(fieldClass, "select-arrow w-20 shrink-0")}>
               {Array.from({ length: item.returnable + 1 }, (_, count) => (
                 <option key={count} value={count}>
                   {count}
@@ -130,19 +132,16 @@ export function ReturnRequestForm({ order, orderKey }: { order: Order; orderKey:
       <TextAreaInput label="Why are you returning them?" name="reason" required maxLength={500} placeholder="e.g. Too small: I need one size bigger" />
 
       <fieldset className="grid gap-3" aria-describedby="refund_method-error">
-        <legend className="mb-3 text-sm font-medium">
-          Refund to <span className="text-stitch-600">*</span>
+        <legend className="mb-3 font-medium">
+          Refund to <span className="text-key">*</span>
         </legend>
-        <div className="grid grid-cols-2 gap-3">
+        <div className="grid grid-cols-2 gap-2">
           {(Object.keys(REFUND_METHOD_LABELS) as RefundMethod[]).map((value) => (
             <label
               key={value}
-              className={cn(
-                "flex cursor-pointer items-center gap-3 rounded-2xl border p-4 text-sm font-medium transition-colors",
-                method === value ? "border-denim-900 bg-denim-50/60" : "border-border hover:border-denim-300",
-              )}
+              className={cn("flex cursor-pointer items-center gap-3 border p-4 font-medium transition-colors", method === value ? "border-key bg-tile" : "border-edge hover:border-ink")}
             >
-              <input type="radio" name="refund_method" value={value} checked={method === value} onChange={() => setMethod(value)} className="accent-denim-600" />
+              <input type="radio" name="refund_method" value={value} checked={method === value} onChange={() => setMethod(value)} className="size-5 shrink-0 accent-key" />
               {REFUND_METHOD_LABELS[value]}
             </label>
           ))}
@@ -164,7 +163,7 @@ export function ReturnRequestForm({ order, orderKey }: { order: Order; orderKey:
         <TextInput label="Account holder's name" name="refund_name" autoComplete="name" required defaultValue={order.name} />
       </div>
 
-      <p className="text-sm text-muted-foreground">
+      <p className="text-ink-soft">
         We check your request and email you how to send the pieces back. Once they arrive, we send your refund.
       </p>
       <FormMessage />

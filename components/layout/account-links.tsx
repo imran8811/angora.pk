@@ -1,38 +1,38 @@
 "use client";
 
 import Link from "next/link";
-import { ShoppingBag, UserRound } from "lucide-react";
-import { Button } from "@/components/ui/button";
+import { ShoppingBag } from "lucide-react";
 import { useUiState } from "@/lib/account/use-ui-state";
+import { cn } from "@/lib/utils";
 
 /*
  * Account and cart links in the header. Pages are static, so the login state and cart count
  * come from the display cookie after hydration (the first paint shows the logged-out state).
  */
 
-export function AccountLink() {
+const linkClass = "inline-flex h-11 items-center underline-offset-4 hover:underline";
+
+export function AccountLink({ className, onClick }: { className?: string; onClick?: () => void }) {
   const { signedIn } = useUiState();
   return (
-    <Button asChild variant="ghost" size="icon" aria-label={signedIn ? "Your account" : "Log in"} title={signedIn ? "Your account" : "Log in"}>
-      <Link href={signedIn ? "/account" : "/login"}>
-        <UserRound className="size-5" />
-      </Link>
-    </Button>
+    <Link href={signedIn ? "/account" : "/login"} onClick={onClick} className={cn(linkClass, className)}>
+      {signedIn ? "Account" : "Log in"}
+    </Link>
   );
 }
 
+/** "Cart (2)" on wide screens; on phones the bag with its count. */
 export function CartLink() {
   const { cartCount } = useUiState();
   return (
-    <Button asChild variant="ghost" size="icon" aria-label={cartCount > 0 ? `Cart, ${cartCount} ${cartCount === 1 ? "piece" : "pieces"}` : "Cart"} className="relative">
-      <Link href="/cart">
-        <ShoppingBag className="size-5" />
-        {cartCount > 0 ? (
-          <span className="absolute -top-0.5 -right-0.5 grid h-[18px] min-w-[18px] place-items-center rounded-full bg-stitch-500 px-1 font-mono text-[10px] leading-none font-semibold text-denim-950">
-            {cartCount > 99 ? "99+" : cartCount}
-          </span>
-        ) : null}
-      </Link>
-    </Button>
+    <Link
+      href="/cart"
+      aria-label={cartCount > 0 ? `Cart, ${cartCount} ${cartCount === 1 ? "piece" : "pieces"}` : "Cart"}
+      className={cn(linkClass, "gap-1 max-md:min-w-11 max-md:justify-center max-md:px-2")}
+    >
+      <ShoppingBag aria-hidden className="size-5 md:hidden" />
+      <span className="max-md:hidden">Cart</span>
+      {cartCount > 0 ? <span className="tabular-nums">({cartCount > 99 ? "99+" : cartCount})</span> : null}
+    </Link>
   );
 }
