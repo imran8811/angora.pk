@@ -65,6 +65,7 @@ Last updated 2026-12-31.
 | 50 | New look | Modern, like a fashion brand, with no blue and none of the old colours (owner, 2026-12-30): large wide type, square corners, large photos, and a size chosen without opening the product. The same on every page of the shop and in the admin. |
 | 51 | Colours | Maroon and tea pink, the third of the six combinations shown (owner, 2026-12-30). |
 | 52 | Large photos | Not there yet; the owner arranges them later (2026-12-30). Until then the products' own photos fill the home page. A photo added under Admin → Banners takes the whole first screen, and one that links to a department becomes that department's photo. |
+| 53 | Emails | In maroon and tea pink like the shop (owner, 2026-12-31): every email to customers and to the shop. |
 
 Starting departments: Men, Women. Boys was added on 2026-12-13 (decision 41, migration 0009).
 Starting categories: Jeans pants, Denim jackets, Jeans shorts, Cargo trousers, Chino pants, Denim skirts, T-shirts, Hoodies, Polo shirts.
@@ -177,4 +178,3 @@ Each phase ends with something that can be tried locally.
 ★ marks a recommendation on a technical choice. Business choices are the owner's.
 
 1. **Large photos** (decision 52): three to five photos of people wearing the clothes, at least 2000 px across: one for the first screen of the home page and one for each department. Product photos look best on one plain background.
-2. **Order emails:** they still have the old colours. They are part of the API (`templates/email`), so changing them means deploying the API again. Bring them into maroon and tea pink? ★ Yes, before the shop opens.
